@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#040914">
+<meta name="description" content="光屿 · 古北物业数智运营体系。一横一纵，一核贯通：光屿·运营平台、光屿·数据底座、光屿·智核。每一束光都是一个项目，光光相连，有管理，更有温度。">
+<meta property="og:title" content="光屿 · 古北物业数智运营体系">
+<meta property="og:description" content="每一束光都是一个项目，光光相连，有管理，更有温度。">
+<title>光屿 · 古北物业数智运营体系</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#040914;--line:rgba(130,180,255,.13);--line2:rgba(130,180,255,.24);
+  --text:#eaf2ff;--sub:#93a6c8;--muted:#5e7196;
+  --cyan:#2fd9f4;--cyan2:rgba(47,217,244,.14);--gold:#f6bd4f;--gold2:rgba(246,189,79,.14);
+  --warn:#ff8a5b;--ok:#3ee0a1;--r:18px;--maxw:480px;
+  --num:"DIN Alternate","Bahnschrift","SF Pro Display","Helvetica Neue",Arial,sans-serif;
+}
+html{background:var(--bg)}
+body{color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","MiSans","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden;
+  background:radial-gradient(1100px 700px at 50% -8%,#0e2350 0%,transparent 62%),radial-gradient(900px 600px at 50% 110%,#0b1d3f 0%,transparent 60%),var(--bg);min-height:100vh}
+body.locked{overflow:hidden;height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+section{position:relative;padding:84px 0 36px}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+
+/* common */
+.eyebrow{font-size:12px;letter-spacing:.3em;color:var(--cyan);display:flex;align-items:center;gap:10px;font-weight:600}
+.eyebrow b{color:var(--gold);font-family:var(--num);letter-spacing:.1em}
+.eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+h2{font-size:27px;line-height:1.35;letter-spacing:.06em;margin:14px 0 10px;font-weight:700}
+.lead{color:var(--sub);font-size:14.5px}
+.card{position:relative;background:linear-gradient(160deg,rgba(24,44,86,.66),rgba(8,18,40,.74));border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 22px 44px -22px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.demo-tag{display:inline-block;font-size:10.5px;color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:0 6px;letter-spacing:.05em}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes dash{to{stroke-dashoffset:-20}}
+
+/* progress + dots */
+#bar{position:fixed;left:0;top:0;height:2px;width:100%;z-index:50;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--cyan),var(--gold));box-shadow:0 0 10px rgba(47,217,244,.7)}
+#dots{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity .6s}
+body.ready #dots{opacity:1}
+#dots button{width:6px;height:6px;border-radius:3px;border:0;background:rgba(150,180,230,.35);transition:all .35s;position:relative;padding:0}
+#dots button.on{height:20px;background:var(--gold);box-shadow:0 0 10px rgba(246,189,79,.8)}
+#dots button span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--gold);white-space:nowrap;opacity:0;transition:opacity .3s;letter-spacing:.1em}
+#dots button.on span{opacity:1}
+@media (max-width:760px){#dots button span{display:none}}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 38%,#0c1f45 0%,#030712 68%);transition:opacity 1s ease;cursor:pointer}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+#intro .ui{position:absolute;left:0;right:0;bottom:calc(11vh + env(safe-area-inset-bottom));text-align:center;opacity:0;transform:translateY(14px);transition:opacity 1.2s ease,transform 1.2s ease}
+#intro.show-ui .ui{opacity:1;transform:none}
+.intro-t{font-size:46px;font-weight:800;letter-spacing:.42em;padding-left:.42em;color:#fff6e2;text-shadow:0 0 24px rgba(246,189,79,.6),0 0 60px rgba(246,189,79,.25)}
+.intro-s{margin-top:6px;font-size:13px;letter-spacing:.36em;padding-left:.36em;color:var(--sub)}
+.ignite{margin-top:30px;display:inline-flex;align-items:center;gap:10px;padding:13px 28px;border-radius:999px;border:1px solid rgba(246,189,79,.55);color:#ffe6ae;background:rgba(246,189,79,.08);font-size:14px;letter-spacing:.24em;position:relative}
+.ignite::before,.ignite::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid rgba(246,189,79,.6);animation:ring 2.4s ease-out infinite}
+.ignite::after{animation-delay:1.2s}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.45,1.9);opacity:0}}
+#intro.out{opacity:0;pointer-events:none}
+
+/* hero */
+#hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+.kicker{font-size:12px;letter-spacing:.42em;color:var(--sub)}
+h1{font-size:92px;font-weight:800;letter-spacing:.16em;line-height:1.05;margin:18px 0 6px;color:#fff6e2;text-shadow:0 0 28px rgba(246,189,79,.5),0 0 90px rgba(47,217,244,.28)}
+h1 span{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(20px) scale(1.1);transition:all 1.3s cubic-bezier(.2,.7,.2,1)}
+body.ready h1 span{opacity:1;filter:none;transform:none}
+body.ready h1 span:nth-child(2){transition-delay:.18s}
+.en{font-size:13px;letter-spacing:.92em;color:var(--gold);font-family:var(--num)}
+.hero-line{margin-top:28px;font-size:17px;line-height:1.95;letter-spacing:.03em}
+.hero-line em{font-style:normal;color:var(--gold)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:34px}
+.pillar{padding:14px 12px 12px}
+.pillar .n{font-size:28px;font-weight:700;line-height:1.1;color:var(--cyan);font-family:var(--num)}
+.pillar:nth-child(2) .n{color:var(--gold)}
+.pillar:nth-child(3) .n{color:#9ff0ff;text-shadow:0 0 14px rgba(47,217,244,.8)}
+.pillar .t{font-size:13.5px;font-weight:600;margin-top:6px}
+.pillar .s{font-size:11px;color:var(--sub)}
+.cue{margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--muted);font-size:12px;letter-spacing:.3em}
+.cue i{width:1px;height:42px;background:linear-gradient(transparent,var(--cyan));position:relative;overflow:hidden}
+.cue i::after{content:"";position:absolute;left:-1px;width:3px;height:12px;border-radius:2px;background:#bff6ff;box-shadow:0 0 8px var(--cyan);animation:drop 1.8s ease-in infinite}
+@keyframes drop{from{top:-12px}to{top:42px}}
+
+/* map */
+.map-wrap{margin-top:20px;padding:10px 6px 4px;perspective:900px}
+#arch{width:100%;height:auto;display:block;transition:transform .25s ease-out;overflow:visible}
+#arch .node{cursor:pointer}
+#arch .shape{fill:rgba(10,24,54,.92);stroke:rgba(130,180,255,.38);stroke-width:1;transition:all .35s}
+#arch text{fill:#e3ecff;font-size:13px;text-anchor:middle;pointer-events:none;font-weight:600}
+#arch text.s{fill:#8ea3c8;font-size:9.5px;font-weight:400;letter-spacing:.04em}
+#arch .node.active .shape{stroke:var(--gold);stroke-width:1.6;fill:rgba(58,42,8,.78);filter:url(#glow)}
+#arch .node.active text{fill:#fff3d6}
+#arch .link{fill:none;stroke:rgba(130,180,255,.2);stroke-width:1.2;transition:stroke .3s}
+#arch .link.on{stroke:var(--cyan);stroke-width:1.6;stroke-dasharray:4 6;animation:dash .9s linear infinite}
+#arch .ring{fill:none;stroke:rgba(246,189,79,.32);stroke-width:1;stroke-dasharray:2 7;animation:dash 5s linear infinite}
+#arch .ring.on{stroke:rgba(246,189,79,.85);stroke-width:1.4}
+#arch .halo{fill:url(#halo);opacity:.55;animation:breath 4s ease-in-out infinite;transform-origin:180px 176px}
+@keyframes breath{50%{opacity:.9;transform:scale(1.06)}}
+.map-hint{text-align:center;font-size:11.5px;color:var(--muted);letter-spacing:.2em;margin-top:2px}
+.info{margin-top:14px;padding:18px 18px 16px;min-height:168px}
+.info.flash{animation:fadeUp .45s ease}
+.info .k{font-size:11px;letter-spacing:.24em;color:var(--gold)}
+.info h3{font-size:19px;margin:4px 0 8px;letter-spacing:.04em}
+.info p{font-size:14px;color:#c6d4ee}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:11.5px;padding:3px 10px;border-radius:999px;background:var(--cyan2);color:#9eeefc;border:1px solid rgba(47,217,244,.22)}
+.tag.g{background:var(--gold2);color:#ffd88a;border-color:rgba(246,189,79,.25)}
+
+/* matrix */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:18px -20px 0;padding:2px 20px 6px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 14px;border-radius:999px;border:1px solid var(--line2);font-size:13px;color:var(--sub);background:rgba(10,22,46,.7);transition:all .25s}
+.chip.on{color:#04121f;background:var(--cyan);border-color:var(--cyan);font-weight:700;box-shadow:0 0 18px rgba(47,217,244,.45)}
+.stagebox{margin-top:14px;padding:14px 16px 12px}
+.stagebox .row{display:flex;justify-content:space-between;align-items:baseline}
+.stagebox .lab{font-size:12px;color:var(--sub);letter-spacing:.15em}
+.stagebox .cnt{font-size:12px;color:var(--sub)}
+.stagebox .cnt b{font-size:20px;color:var(--gold);font-family:var(--num);margin-right:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin-top:6px}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--cyan) 0,var(--gold) var(--p,100%),rgba(130,180,255,.18) var(--p,100%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;margin-top:-9px;background:radial-gradient(circle,#fff 0 25%,var(--gold) 30%);box-shadow:0 0 0 4px rgba(246,189,79,.2),0 0 16px rgba(246,189,79,.9)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba(130,180,255,.18)}
+input[type=range]::-moz-range-progress{height:4px;background:linear-gradient(90deg,var(--cyan),var(--gold))}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;border:0;background:var(--gold);box-shadow:0 0 16px rgba(246,189,79,.9)}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:var(--num)}
+.ticks span.on{color:var(--gold)}
+.stage-txt{margin-top:8px;font-size:13px;color:#d3def4;min-height:42px}
+.hive-label{font-size:12px;color:var(--sub);letter-spacing:.18em;margin:24px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.hive-label b{font-weight:600;color:var(--cyan)}
+.hive-label.g b{color:var(--gold)}
+.hrow{display:flex;justify-content:center;gap:2.5%}
+.hrow+.hrow{margin-top:-5.6%}
+.hrow.l{transform:translateX(-7.3%)}
+.hrow.r{transform:translateX(7.3%)}
+.hex{width:27%;aspect-ratio:1/1.1547;position:relative;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,rgba(47,217,244,.8),rgba(47,217,244,.1));transition:opacity .5s,filter .5s,transform .25s;cursor:pointer;border:0}
+.hex::before{content:"";position:absolute;inset:1.5px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:radial-gradient(circle at 50% 28%,rgba(47,217,244,.26),rgba(6,16,36,.97) 68%)}
+.hex .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 9%}
+.hex .code{font-size:10px;letter-spacing:.12em;color:var(--cyan);font-weight:700;font-family:var(--num)}
+.hex .nm{font-size:12.5px;font-weight:600;line-height:1.3;margin-top:3px;color:#eaf2ff}
+.hex.base{background:linear-gradient(160deg,rgba(246,189,79,.85),rgba(246,189,79,.1))}
+.hex.base::before{background:radial-gradient(circle at 50% 28%,rgba(246,189,79,.26),rgba(6,16,36,.97) 68%)}
+.hex.base .code{color:var(--gold)}
+.hex.star{background:linear-gradient(160deg,#ffe2a0,var(--gold) 40%,rgba(246,189,79,.25))}
+.hex.star::before{background:radial-gradient(circle at 50% 28%,rgba(246,189,79,.45),rgba(14,18,30,.97) 70%)}
+.hex.star .code{color:var(--gold)}
+.hex.dim{opacity:.16;filter:grayscale(.9)}
+.hex.soft{opacity:.5}
+.hex.lit::before{animation:hexglow 3s ease-in-out infinite}
+.hex:active{transform:scale(.93)}
+@keyframes hexglow{50%{filter:brightness(1.35)}}
+.hive.all .hex.lit{animation:hexpulse 2.6s ease-in-out infinite}
+@keyframes hexpulse{50%{filter:drop-shadow(0 0 0 transparent) brightness(1.2)}}
+
+/* sheet */
+#sheet{position:fixed;inset:0;z-index:80;pointer-events:none}
+#sheet .bk{position:absolute;inset:0;background:rgba(2,6,16,.62);opacity:0;transition:opacity .3s}
+#sheet .pn{position:absolute;left:0;right:0;bottom:0;max-width:var(--maxw);margin:0 auto;border-radius:24px 24px 0 0;padding:12px 22px calc(26px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);background:linear-gradient(180deg,#10224a,#071330 60%);border-top:1px solid var(--line2);box-shadow:0 -20px 60px rgba(0,0,0,.6);max-height:82vh;overflow-y:auto}
+#sheet.open{pointer-events:auto}
+#sheet.open .bk{opacity:1}
+#sheet.open .pn{transform:none}
+.grab{width:40px;height:4px;border-radius:2px;background:rgba(150,180,230,.35);margin:0 auto 16px}
+.sh-code{font-family:var(--num);font-size:13px;letter-spacing:.2em;color:var(--cyan);font-weight:700}
+.sh-code.g{color:var(--gold)}
+#sheet h3{font-size:22px;margin:2px 0 6px}
+#sheet .d{font-size:14.5px;color:#cfdbf2}
+#sheet ul{list-style:none;margin-top:14px;display:grid;gap:8px}
+#sheet li{font-size:14px;padding:10px 12px 10px 30px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line);position:relative}
+#sheet li::before{content:"";position:absolute;left:12px;top:17px;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+#sheet.gold li::before{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.sh-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.sh-close{margin-top:18px;width:100%;padding:12px;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.04);font-size:14px;color:var(--sub)}
+
+/* logic */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:14px;background:rgba(8,18,40,.85);border:1px solid var(--line);position:relative;margin-top:20px}
+.seg button{position:relative;z-index:1;padding:10px 0;font-size:13.5px;color:var(--sub);background:none;border:0;transition:color .3s;letter-spacing:.06em}
+.seg button.on{color:#04121f;font-weight:700}
+.seg .ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:10px;background:linear-gradient(135deg,var(--cyan),#8beeff);transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 22px rgba(47,217,244,.45)}
+.panel{display:none;margin-top:14px}
+.panel.on{display:block;animation:fadeUp .5s ease}
+.voice{padding:20px 18px 18px}
+.vt{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--sub);letter-spacing:.12em}
+.mic{width:86px;height:86px;border-radius:50%;border:0;display:grid;place-items:center;margin:16px auto 8px;background:radial-gradient(circle at 35% 30%,#ffe6ae,var(--gold) 45%,#b47c16);box-shadow:0 10px 30px rgba(246,189,79,.35);position:relative}
+.mic::before,.mic::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(246,189,79,.6);animation:ring2 2.2s ease-out infinite}
+.mic::after{animation-delay:1.1s}
+@keyframes ring2{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+.mic.rec{background:radial-gradient(circle at 35% 30%,#b9f6ff,var(--cyan) 45%,#0f86a3)}
+.mic.rec::before,.mic.rec::after{border-color:rgba(47,217,244,.7);animation-duration:1s}
+.mic svg{width:34px;height:34px}
+.mic-tip{text-align:center;font-size:13px;color:var(--sub)}
+.wave{display:flex;gap:4px;justify-content:center;height:30px;align-items:center;margin-top:6px}
+.wave i{width:3px;border-radius:2px;background:var(--cyan);height:4px;opacity:.5}
+.wave.on i{animation:wv .8s ease-in-out infinite;opacity:1}
+@keyframes wv{50%{height:26px}}
+.bubble{margin-top:12px;padding:12px 14px;border-radius:14px 14px 14px 4px;background:rgba(47,217,244,.1);border:1px solid rgba(47,217,244,.25);font-size:14px;display:none}
+.bubble.in{display:block;animation:fadeUp .4s}
+.bubble small{display:block;font-size:11px;color:var(--cyan);margin-bottom:4px;letter-spacing:.1em}
+.ai-tag{margin-top:12px;font-size:12px;color:var(--gold);letter-spacing:.1em;display:none;align-items:center;gap:6px}
+.ai-tag.in{display:flex;animation:fadeUp .4s}
+.ai-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.field{padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);opacity:0;transform:translateY(8px);transition:all .4s}
+.field.in{opacity:1;transform:none}
+.field small{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.1em}
+.field b{font-size:13.5px;font-weight:600}
+.field b.hot{color:var(--warn)}
+.track{position:relative;padding:16px 16px 6px 46px;margin-top:12px}
+.track .rail{position:absolute;left:25px;top:30px;bottom:32px;width:2px;background:var(--line2)}
+.track .fill{position:absolute;left:25px;top:30px;width:2px;height:0;background:linear-gradient(var(--cyan),var(--gold));box-shadow:0 0 10px var(--cyan);transition:height .8s ease}
+.step{position:relative;padding:6px 0 14px;opacity:.32;transition:opacity .5s}
+.step::before{content:"";position:absolute;left:-27px;top:10px;width:12px;height:12px;border-radius:50%;background:#0a1630;border:2px solid rgba(130,180,255,.4);transition:all .4s}
+.step.on{opacity:1}
+.step.on::before{border-color:var(--cyan);background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.step.cur::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 6px rgba(246,189,79,.18),0 0 16px var(--gold)}
+.step h4{font-size:14.5px;display:flex;justify-content:space-between;align-items:baseline;letter-spacing:.04em}
+.step h4 time{font-size:11.5px;color:var(--muted);font-family:var(--num);font-weight:400}
+.step p{font-size:12.8px;color:var(--sub);margin-top:2px}
+.replay{display:none;margin:4px auto 0;padding:9px 22px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);font-size:13px;color:var(--sub)}
+.replay.in{display:block}
+
+.drill{padding:16px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.crumbs button{border:0;background:none;padding:2px 4px;font-size:12px;color:var(--muted)}
+.crumbs button.on{color:var(--cyan)}
+.crumbs button.cur{color:var(--gold);font-weight:700}
+.crumbs i{font-style:normal;opacity:.5}
+.dbody{margin-top:12px;animation:fadeUp .45s}
+.big{display:flex;align-items:baseline;gap:6px}
+.big b{font-size:40px;font-family:var(--num);font-weight:700;letter-spacing:.02em;text-shadow:0 0 20px rgba(47,217,244,.35)}
+.big span{font-size:13px;color:var(--sub)}
+.dsub{font-size:12.5px;color:var(--sub);margin-top:2px}
+.rows{margin-top:14px;display:grid;gap:8px}
+.drow{display:block;width:100%;text-align:left;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.035);position:relative;overflow:hidden}
+.drow.hot{border-color:rgba(255,138,91,.45);background:rgba(255,138,91,.07)}
+.drow .top{display:flex;justify-content:space-between;font-size:13.5px}
+.drow .top em{font-style:normal;font-family:var(--num);font-size:13px;color:var(--ok)}
+.drow.hot .top em{color:var(--warn)}
+.drow .bar{height:4px;border-radius:2px;background:rgba(130,180,255,.12);margin-top:8px;overflow:hidden}
+.drow .bar i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,var(--cyan),#8beeff);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.drow.hot .bar i{background:linear-gradient(90deg,var(--gold),var(--warn))}
+.drow .go{position:absolute;right:12px;bottom:6px;font-size:10.5px;color:var(--gold);letter-spacing:.1em}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;align-items:end;height:130px;padding:0 4px}
+.four div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.four .col{width:62%;border-radius:8px 8px 3px 3px;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.four b{font-family:var(--num);font-size:14px;margin-bottom:4px}
+.four small{font-size:11px;color:var(--sub);margin-top:6px}
+.legend{font-size:11.5px;color:var(--sub);margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(47,217,244,.06);border:1px dashed rgba(47,217,244,.25)}
+.wo{display:flex;justify-content:space-between;gap:10px;font-size:12.8px;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid var(--line);animation:fadeUp .4s both}
+.wo span{color:var(--muted);font-family:var(--num);font-size:11px;display:block}
+.wo b{font-family:var(--num);color:var(--gold);white-space:nowrap}
+.verdict{margin-top:12px;padding:13px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(246,189,79,.16),rgba(246,189,79,.04));border:1px solid rgba(246,189,79,.4);font-size:13.5px;animation:fadeUp .6s .5s both}
+.verdict b{color:var(--gold)}
+
+.chat{display:flex;flex-direction:column;height:500px;overflow:hidden}
+.chat-hd{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.orb{width:30px;height:30px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fff,#8beeff 28%,#168aa8 70%);box-shadow:0 0 18px rgba(47,217,244,.7);animation:orb 3s ease-in-out infinite}
+@keyframes orb{50%{box-shadow:0 0 30px rgba(47,217,244,1),0 0 4px #fff}}
+.chat-hd b{font-size:14.5px;display:block}
+.chat-hd small{font-size:11px;color:var(--ok)}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.msgs>*{flex-shrink:0}
+.msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.65;animation:fadeUp .35s}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,var(--cyan),#7be8ff);color:#03131f;border-bottom-right-radius:4px;font-weight:500}
+.msg.ai{align-self:flex-start;background:rgba(20,38,76,.95);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg .meta{font-size:11px;color:var(--gold);margin-top:7px;padding-top:7px;border-top:1px dashed rgba(246,189,79,.25)}
+.msg .safe{font-size:11px;color:var(--ok);margin-top:4px}
+.typing{display:flex;gap:4px;padding:14px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{opacity:.25;transform:translateY(-3px)}}
+.plan{align-self:stretch;border:1px solid rgba(246,189,79,.5);background:linear-gradient(135deg,rgba(246,189,79,.12),rgba(246,189,79,.03));border-radius:14px;padding:12px 14px;animation:fadeUp .4s;position:relative;overflow:hidden;transition:transform .6s cubic-bezier(.5,0,.2,1),opacity .6s}
+.plan .pt{font-size:11px;color:var(--gold);letter-spacing:.2em}
+.plan h5{font-size:14.5px;margin:3px 0 6px}
+.plan ol{padding-left:18px;font-size:12.8px;color:#d5e0f5}
+.plan .pb{display:flex;gap:8px;margin-top:10px}
+.plan .pb button{flex:1;padding:9px;border-radius:10px;border:0;font-size:13px;font-weight:700}
+.plan .ok{background:linear-gradient(135deg,#ffd98c,var(--gold));color:#2a1c00;box-shadow:0 0 18px rgba(246,189,79,.45)}
+.plan .no{background:rgba(255,255,255,.06);color:var(--sub);font-weight:500!important}
+.plan.done .pb{display:none}
+.plan .stamp{display:none;margin-top:8px;font-size:12px;color:var(--ok)}
+.plan.done .stamp{display:block;animation:fadeUp .4s}
+.plan.fly{transform:translate(40%,-30%) scale(.4);opacity:0}
+.presets{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;border-top:1px solid var(--line);scrollbar-width:none}
+.presets::-webkit-scrollbar{display:none}
+.presets button{flex:none;padding:8px 12px;border-radius:999px;border:1px solid rgba(47,217,244,.35);background:rgba(47,217,244,.08);font-size:12.5px;color:#aef3ff}
+.presets.busy button{opacity:.4;pointer-events:none}
+
+/* effect */
+.stage3d{margin-top:20px;display:flex;justify-content:center;perspective:1100px;touch-action:pan-y}
+.phone{width:252px;height:508px;border-radius:40px;padding:10px;background:linear-gradient(145deg,#22345a,#070e1e 60%);box-shadow:0 0 0 1px rgba(130,180,255,.28),0 30px 70px -12px rgba(0,0,0,.8),0 0 70px rgba(47,217,244,.16);position:relative;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.phone::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:76px;height:20px;border-radius:12px;background:#02050d;z-index:3}
+.screen{width:100%;height:100%;border-radius:31px;overflow:hidden;background:linear-gradient(180deg,#0a1630,#050b18);position:relative}
+.screens{display:flex;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.scr{flex:0 0 100%;padding:44px 14px 14px;font-size:12px;display:flex;flex-direction:column;gap:8px}
+.s-hi{font-size:16px;font-weight:700}
+.s-sub{font-size:11px;color:var(--sub);margin-top:-6px}
+.s-card{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.s-card.ok{background:rgba(62,224,161,.1);border-color:rgba(62,224,161,.3)}
+.s-card.ok b{color:var(--ok)}
+.s-card span{display:block;font-size:10.5px;color:var(--sub)}
+.s-sec{font-size:11px;color:var(--sub);letter-spacing:.1em;margin-top:2px}
+.s-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:11.5px}
+.s-item i{width:6px;height:6px;border-radius:50%;background:var(--cyan);flex:none}
+.s-item i.g{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+.s-item em{margin-left:auto;font-style:normal;font-size:10.5px;color:var(--muted)}
+.s-item em.h{color:var(--warn)}
+.s-mic{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:16px;background:linear-gradient(135deg,rgba(246,189,79,.25),rgba(246,189,79,.08));border:1px solid rgba(246,189,79,.45);color:#ffe2a0;font-weight:600}
+.s-mic .m{width:22px;height:22px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(246,189,79,.2);animation:ring2 1.8s infinite}
+.s-note{text-align:center;font-size:10.5px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{padding:10px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.tile b{font-size:22px;font-family:var(--num);display:block;line-height:1.2}
+.tile span{font-size:10.5px;color:var(--sub)}
+.tile.w{border-color:rgba(255,138,91,.45);background:rgba(255,138,91,.08)}
+.tile.w b{color:var(--warn)}
+.tile.c b{color:var(--cyan)}
+.heat{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
+.heat i{height:16px;border-radius:3px;background:var(--cyan);opacity:.2}
+.s-btn{margin-top:auto;text-align:center;padding:11px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),#8beeff);color:#03131f;font-weight:700}
+.mini-map{height:118px;border-radius:14px;background:radial-gradient(circle at 50% 50%,rgba(47,217,244,.1),transparent 70%),rgba(255,255,255,.03);border:1px solid var(--line);position:relative;overflow:hidden}
+.mini-map svg{width:100%;height:100%}
+.prog{display:flex;justify-content:space-between;position:relative;margin:4px 4px 0}
+.prog::before{content:"";position:absolute;left:8px;right:8px;top:7px;height:2px;background:rgba(130,180,255,.2)}
+.prog::after{content:"";position:absolute;left:8px;width:62%;top:7px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--gold))}
+.prog div{position:relative;z-index:1;text-align:center;font-size:9.5px;color:var(--sub);width:25%}
+.prog div i{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 4px;background:#0a1630;border:2px solid rgba(130,180,255,.35)}
+.prog div.d i{background:var(--cyan);border-color:var(--cyan)}
+.prog div.c i{background:var(--gold);border-color:var(--gold);box-shadow:0 0 10px var(--gold)}
+.stars{color:var(--gold);letter-spacing:3px;font-size:16px}
+.flip{perspective:1000px;margin-top:18px;height:122px;cursor:pointer}
+.flip-in{position:relative;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.flip.f .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:16px 18px;display:flex;flex-direction:column;justify-content:center}
+.face.back{transform:rotateY(180deg);background:linear-gradient(135deg,rgba(246,189,79,.18),rgba(12,22,46,.85));border-color:rgba(246,189,79,.45)}
+.face small{font-size:11px;letter-spacing:.24em;color:var(--muted)}
+.face.back small{color:var(--gold)}
+.face p{font-size:14px;margin-top:6px;color:#c6d4ee}
+.face.back p{color:#fff3d6}
+.flip-tip{text-align:center;font-size:11px;color:var(--muted);margin-top:8px;letter-spacing:.1em}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.counter{padding:14px 10px 12px;text-align:center}
+.counter b{font-size:30px;font-family:var(--num);color:var(--cyan);display:block;line-height:1.1;text-shadow:0 0 18px rgba(47,217,244,.4)}
+.counter:nth-child(even) b{color:var(--gold);text-shadow:0 0 18px rgba(246,189,79,.4)}
+.counter span{font-size:11.5px;color:var(--sub)}
+.counter.wide{grid-column:span 3;display:flex;align-items:center;justify-content:center;gap:12px}
+.counter.wide b{font-size:26px}
+
+/* road */
+.tl{position:relative;margin-top:24px;padding-left:30px}
+.tl .rail{position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--line2);border-radius:1px}
+.tl .rail i{display:block;width:100%;height:0;background:linear-gradient(var(--cyan),var(--gold));box-shadow:0 0 12px var(--cyan);border-radius:1px}
+.ti{margin-bottom:14px;padding:14px 16px;transition:border-color .5s,background .5s}
+.ti::before{content:"";position:absolute;left:-26px;top:20px;width:12px;height:12px;border-radius:50%;background:#0a1630;border:2px solid rgba(130,180,255,.4);transition:all .5s}
+.ti.lit::before{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.ti.star{border-color:rgba(246,189,79,.5);background:linear-gradient(135deg,rgba(246,189,79,.16),rgba(10,20,44,.8))}
+.ti.star.lit::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 6px rgba(246,189,79,.18),0 0 18px var(--gold)}
+.ti .when{font-size:12px;color:var(--cyan);letter-spacing:.14em;font-weight:700;font-family:var(--num)}
+.ti.star .when{color:var(--gold)}
+.ti h4{font-size:16px;margin:2px 0 4px;letter-spacing:.04em}
+.ti p{font-size:13px;color:var(--sub)}
+.guard-t{margin-top:30px;font-size:15px;font-weight:700;letter-spacing:.1em;display:flex;align-items:center;gap:10px}
+.guard-t::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.guards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.guard{padding:14px;opacity:.25;transform:scale(.96);transition:all .7s cubic-bezier(.2,.8,.2,1)}
+.guards.in .guard{opacity:1;transform:none}
+.guards.in .guard:nth-child(2){transition-delay:.25s}
+.guards.in .guard:nth-child(3){transition-delay:.5s}
+.guards.in .guard:nth-child(4){transition-delay:.75s}
+.guard b{font-family:var(--num);font-size:12px;color:var(--gold);letter-spacing:.1em}
+.guard h5{font-size:15px;margin:2px 0 4px}
+.guard p{font-size:12.5px;color:var(--sub)}
+
+/* end */
+#end{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-bottom:60px;cursor:crosshair}
+.end-t{font-size:64px;font-weight:800;letter-spacing:.3em;padding-left:.3em;color:#fff6e2;text-shadow:0 0 30px rgba(246,189,79,.55),0 0 90px rgba(47,217,244,.3)}
+.end-s{font-size:20px;letter-spacing:.16em;margin-top:6px;color:var(--gold)}
+.end-p{margin-top:22px;font-size:15px;line-height:2;color:#c6d4ee}
+.end-p em{font-style:normal;color:#fff3d6}
+.touch{margin-top:34px;display:inline-flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;color:var(--sub);letter-spacing:.14em}
+.touch .ring{width:46px;height:46px;border-radius:50%;border:1px solid rgba(246,189,79,.55);position:relative}
+.touch .ring::before{content:"";position:absolute;inset:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px var(--gold)}
+.touch .ring::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(246,189,79,.6);animation:ring2 2s infinite}
+.touch b{color:var(--gold);font-family:var(--num);font-size:16px}
+footer{position:relative;z-index:1;text-align:center;font-size:11px;color:var(--muted);padding:0 20px calc(28px + env(safe-area-inset-bottom));letter-spacing:.08em;line-height:1.9}
+
+@media (min-width:520px){
+  main{padding:0 28px}
+  .chips{margin:18px -28px 0;padding:2px 28px 6px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body class="locked">
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="bar"></div>
+<nav id="dots" aria-label="章节导航"></nav>
+
+<!-- 开场 -->
+<div id="intro" role="button" aria-label="点亮光屿">
+  <canvas id="introCanvas"></canvas>
+  <div class="ui">
+    <div class="intro-t">光屿</div>
+    <div class="intro-s">每一束光 · 都是一个项目</div>
+    <div class="ignite" id="igniteBtn">轻触 · 点亮光屿</div>
+  </div>
+</div>
+
+<main>
+  <!-- HERO -->
+  <section id="hero" data-sky="1" data-name="光屿">
+    <div class="kicker reveal">古北物业 · 数智运营体系</div>
+    <h1><span>光</span><span>屿</span></h1>
+    <div class="en reveal">GUANGYU</div>
+    <p class="hero-line reveal">每一束光，都是一个项目；<br>光光相连，汇成一张<br><em>有管理、有温度</em>的网络。</p>
+    <div class="pillars">
+      <div class="card pillar reveal"><div class="n">9</div><div class="t">运营平台</div><div class="s">一纵 · 主战场</div></div>
+      <div class="card pillar reveal"><div class="n">6</div><div class="t">数据底座</div><div class="s">一横 · 地基</div></div>
+      <div class="card pillar reveal"><div class="n">AI</div><div class="t">智核</div><div class="s">AI · 人来拍板</div></div>
+    </div>
+    <div class="cue reveal"><i></i>向上滑动 · 走进光屿</div>
+  </section>
+
+  <!-- 01 全景 -->
+  <section id="map" data-sky=".45" data-name="全景">
+    <div class="eyebrow reveal"><b>01</b>全景</div>
+    <h2 class="reveal">一横一纵，一核贯通</h2>
+    <p class="lead reveal">光屿由运营平台、数据底座、智核三大产品组成，与集团现有经营系统、业主服务入口无缝连接，构成完整的 3+1 数智体系。点击任意节点，看数据如何流动。</p>
+    <div class="map-wrap reveal" id="mapWrap">
+      <svg id="arch" viewBox="0 0 360 440" role="img" aria-label="光屿产品架构图">
+        <defs>
+          <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <radialGradient id="halo"><stop offset="0" stop-color="#2fd9f4" stop-opacity=".35"/><stop offset=".6" stop-color="#2fd9f4" stop-opacity=".06"/><stop offset="1" stop-color="#2fd9f4" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse class="halo" cx="180" cy="176" rx="170" ry="130"/>
+        <ellipse class="ring" id="aiRing" cx="180" cy="176" rx="152" ry="110"/>
+        <path class="link" data-a="ai" data-b="ops" d="M180,84 L180,140"/>
+        <path class="link" data-a="ops" data-b="base" d="M180,212 L180,300"/>
+        <path class="link" data-a="erp" data-b="base" d="M58,272 Q66,296 96,300"/>
+        <path class="link" data-a="cx" data-b="base" d="M302,272 Q294,296 264,300"/>
+        <path class="link" data-a="l2" data-b="base" d="M180,396 L180,364"/>
+        <g id="flowDots"></g>
+        <g class="node" data-k="ai"><rect class="shape" x="124" y="56" width="112" height="28" rx="14"/><text x="180" y="75">光屿 · 智核</text></g>
+        <g class="node" data-k="ops"><rect class="shape" x="92" y="140" width="176" height="72" rx="16"/><text x="180" y="172" style="font-size:15px">光屿 · 运营平台</text><text class="s" x="180" y="194">一纵 · M01–M09 · 9 大模块</text></g>
+        <g class="node" data-k="erp"><circle class="shape" cx="46" cy="236" r="38"/><text x="46" y="234">企业经营</text><text class="s" x="46" y="250">ERP·OA·钉钉</text></g>
+        <g class="node" data-k="cx"><circle class="shape" cx="314" cy="236" r="38"/><text x="314" y="234">业主服务</text><text class="s" x="314" y="250">客户通·收费·400</text></g>
+        <g class="node" data-k="base"><rect class="shape" x="40" y="300" width="280" height="64" rx="16"/><text x="180" y="328" style="font-size:15px">光屿 · 数据底座</text><text class="s" x="180" y="349">一横 · H01–H06 · 6 大能力</text></g>
+        <g class="node" data-k="l2"><rect class="shape" x="106" y="396" width="148" height="28" rx="14"/><text x="180" y="415" style="font-size:12px">扩展能力 · 即插即用</text></g>
+      </svg>
+      <div class="map-hint">轻触节点 · 查看连接</div>
+    </div>
+    <div class="card info reveal" id="info"></div>
+  </section>
+
+  <!-- 02 矩阵 -->
+  <section id="matrix" data-sky=".35" data-name="矩阵">
+    <div class="eyebrow reveal"><b>02</b>产品矩阵</div>
+    <h2 class="reveal">15 大模块，一张蜂巢</h2>
+    <p class="lead reveal">运营平台 9 大模块管业务，数据底座 6 大能力打地基。切换角色，看谁在用；拖动时间轴，看能力如何逐步点亮。</p>
+    <div class="chips reveal" id="roleChips"></div>
+    <div class="card stagebox reveal">
+      <div class="row"><span class="lab">时间轴</span><span class="cnt">已点亮 <b class="num" id="litCnt">15</b>/ 15</span></div>
+      <input type="range" id="stage" min="0" max="3" step="1" value="3" aria-label="阶段">
+      <div class="ticks" id="ticks"><span>2027.05</span><span>2027 Q4</span><span>2028</span><span>2029</span></div>
+      <div class="stage-txt" id="stageTxt"></div>
+    </div>
+    <div class="hive reveal" id="hive"></div>
+  </section>
+
+  <!-- 03 逻辑 -->
+  <section id="logic" data-sky=".3" data-name="逻辑">
+    <div class="eyebrow reveal"><b>03</b>运转逻辑</div>
+    <h2 class="reveal">每一个环节，都看得见</h2>
+    <p class="lead reveal">三段动态演示：一张工单如何闭环，一个数字如何追到底，智核如何辅助决策。</p>
+    <div class="seg reveal" id="seg"><div class="ind"></div><button class="on" data-p="0">一单闭环</button><button data-p="1">经营穿透</button><button data-p="2">智核对话</button></div>
+
+    <!-- A 一单闭环 -->
+    <div class="panel on" id="p0">
+      <div class="card voice">
+        <div class="vt"><span>模拟 · 业主报修</span><span class="demo-tag">演示</span></div>
+        <button class="mic" id="micBtn" aria-label="开始演示"><svg viewBox="0 0 24 24" fill="none" stroke="#1d1300" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#1d1300" stroke="none"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <div class="mic-tip" id="micTip">点一下 · 说一句话报事</div>
+        <div class="wave" id="wave"></div>
+        <div class="bubble" id="bubble"><small>语音转写</small><span id="bubbleTxt"></span></div>
+        <div class="ai-tag" id="aiTag">智核已整理为结构化工单</div>
+        <div class="fields" id="fields">
+          <div class="field"><small>位置</small><b>3号楼 2单元 · 电梯</b></div>
+          <div class="field"><small>类别</small><b>工程 · 电梯</b></div>
+          <div class="field"><small>优先级</small><b class="hot">高</b></div>
+          <div class="field"><small>来源</small><b>业主报修 · 实名房户</b></div>
+        </div>
+      </div>
+      <div class="card track" id="track">
+        <div class="rail"></div><div class="fill" id="trackFill"></div>
+        <div class="step"><h4>① 智核报事<time>09:02</time></h4><p>一句话转为结构化工单，信息完整、位置精准</p></div>
+        <div class="step"><h4>② 智能派单<time>09:03</time></h4><p>推荐工程王师傅：电梯持证 · 当班空闲 · 距离 300 米，主管一键确认</p></div>
+        <div class="step"><h4>③ 现场执行<time>09:31</time></h4><p>现场实拍，定位与时间水印自动叠加，进展语音记录</p></div>
+        <div class="step"><h4>④ 交叉验收<time>09:58</time></h4><p>工程主管复核通过，完工与验收由不同人完成</p></div>
+        <div class="step"><h4>⑤ 业主评价<time>10:20</time></h4><p>实名房户评价 ★★★★★「来得快，修得好」</p></div>
+        <div class="step"><h4>⑥ 数据沉淀<time>10:21</time></h4><p>自动计入项目工作台、业委会周报与经营分析</p></div>
+        <button class="replay" id="replay">↻ 再看一遍</button>
+      </div>
+    </div>
+
+    <!-- B 经营穿透 -->
+    <div class="panel" id="p1">
+      <div class="card drill">
+        <div style="display:flex;justify-content:space-between;align-items:center"><div class="crumbs" id="crumbs"></div><span class="demo-tag">演示数据</span></div>
+        <div id="dbody"></div>
+      </div>
+    </div>
+
+    <!-- C 智核对话 -->
+    <div class="panel" id="p2">
+      <div class="card chat">
+        <div class="chat-hd"><div class="orb"></div><div><b>光屿 · 智核</b><small>● 在线 · 统一口径已对齐</small></div><span class="demo-tag" style="margin-left:auto">演示</span></div>
+        <div class="msgs" id="msgs"></div>
+        <div class="presets" id="presets"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 效果 -->
+  <section id="effect" data-sky=".35" data-name="效果">
+    <div class="eyebrow reveal"><b>04</b>应用效果</div>
+    <h2 class="reveal">每个角色，都更轻松</h2>
+    <p class="lead reveal">左右滑动手机，切换四种角色的真实使用场景。</p>
+    <div class="chips reveal" id="effChips"></div>
+    <div class="stage3d reveal" id="stage3d">
+      <div class="phone" id="phone"><div class="screen"><div class="screens" id="screens">
+        <!-- 一线员工 -->
+        <div class="scr">
+          <div class="s-hi">早上好，李师傅</div><div class="s-sub">工程 · 项目 07</div>
+          <div class="s-card ok"><b>已打卡 08:00</b><span>钉钉同步 · 一次打卡全通</span></div>
+          <div class="s-sec">今日任务 · 6</div>
+          <div class="s-item"><i></i>1号楼 水泵房巡检<em>08:30</em></div>
+          <div class="s-item"><i class="g"></i>3号楼 电梯异响维修<em class="h">紧急</em></div>
+          <div class="s-item"><i></i>地库 B2 照明更换<em>14:00</em></div>
+          <div class="s-item"><i></i>消防通道巡查<em>16:00</em></div>
+          <div class="s-mic"><span class="m"></span>按住说话 · 一句话报事</div>
+          <div class="s-note">拍照即留证 · 台账自动生成</div>
+        </div>
+        <!-- 项目经理 -->
+        <div class="scr">
+          <div class="s-hi">项目 07 · 工作台</div><div class="s-sub">优先关注 · 实时更新</div>
+          <div class="tiles">
+            <div class="tile w"><b>2</b><span>超时工单</span></div>
+            <div class="tile w"><b>1</b><span>12345 预警</span></div>
+            <div class="tile c"><b>5</b><span>待验收</span></div>
+            <div class="tile"><b style="color:var(--gold)">96.1%</b><span>业主好评率</span></div>
+          </div>
+          <div class="s-sec">工单阶段 × 停留时长</div>
+          <div class="heat" id="heat"></div>
+          <div class="s-item"><i class="g"></i>3号楼电梯 · 二次报修已升级<em class="h">处理</em></div>
+          <div class="s-btn">一键生成业委会月报</div>
+        </div>
+        <!-- 集团领导 -->
+        <div class="scr">
+          <div class="s-hi">集团总览</div><div class="s-sub">全集团一套口径 · 截至今日 18:00</div>
+          <div class="mini-map"><svg viewBox="0 0 220 118" id="miniMap"></svg></div>
+          <div class="tiles">
+            <div class="tile c"><b>98.4%</b><span>工单完结率</span></div>
+            <div class="tile"><b style="color:var(--gold)">72%</b><span>预算执行</span></div>
+          </div>
+          <div class="s-item"><i class="g"></i>重点关注项目 3 个<em class="h">查看</em></div>
+          <div class="s-note" style="margin-top:auto">任意数字 · 一键点到原始工单</div>
+        </div>
+        <!-- 业主 -->
+        <div class="scr">
+          <div class="s-hi">我的家 · 光屿花园</div><div class="s-sub">3号楼 2单元 1102</div>
+          <div class="s-card"><b>电梯异响报修</b><span>王师傅正在维修 · 预计 10:00 完成</span>
+            <div class="prog" style="margin-top:10px"><div class="d"><i></i>受理</div><div class="d"><i></i>派单</div><div class="c"><i></i>维修中</div><div><i></i>评价</div></div>
+          </div>
+          <div class="s-card"><b>本月公共收益 3.2 万元</b><span>收支明细 · 随时查看</span></div>
+          <div class="s-card"><b>车位排队 · 第 12 位</b><span>排队规则公开透明</span></div>
+          <div class="s-card" style="text-align:center"><div class="stars">★★★★★</div><span>您的评价直达项目经理</span></div>
+        </div>
+      </div></div></div>
+    </div>
+    <div class="flip" id="flip"><div class="flip-in">
+      <div class="card face front"><small>以 前</small><p id="fBefore"></p></div>
+      <div class="card face back"><small>光屿上线后</small><p id="fAfter"></p></div>
+    </div></div>
+    <div class="flip-tip">轻触卡片 · 对比前后</div>
+    <div class="counters" id="counters">
+      <div class="card counter"><b class="num" data-to="15">0</b><span>大模块</span></div>
+      <div class="card counter"><b class="num" data-to="9">0</b><span>类用户</span></div>
+      <div class="card counter"><b class="num" data-to="13">0</b><span>类核心主数据</span></div>
+      <div class="card counter wide"><b class="num" data-to="11">0</b><span>条标准接口，连接全部系统</span><b class="num" data-to="1" style="margin-left:6px">0</b><span>套统一指标口径</span></div>
+    </div>
+  </section>
+
+  <!-- 05 路线 -->
+  <section id="road" data-sky=".45" data-name="路线">
+    <div class="eyebrow reveal"><b>05</b>落地路线</div>
+    <h2 class="reveal">三年，点亮整片光屿</h2>
+    <p class="lead reveal">2027 打基础、建平台、跑闭环；2028 全集团推广；2029 成熟运行，具备行业复制能力。</p>
+    <div class="tl" id="tl">
+      <div class="rail"><i id="railFill"></i></div>
+      <div class="card ti"><div class="when">2026.12</div><h4>方案定稿</h4><p>产品方案与统一工单详细设计定稿，锁定首批住宅试点项目。</p></div>
+      <div class="card ti"><div class="when">2027 Q1</div><h4>底座就绪 · 研发联调</h4><p>数据底座核心能力就绪，统一工单内核与移动端完成研发联调。</p></div>
+      <div class="card ti star"><div class="when">2027.05 · 关键节点</div><h4>统一工单平台全面上线</h4><p>住宅试点端到端闭环运行，智核语音、拍照报事同步上线，一线即刻减负。</p></div>
+      <div class="card ti"><div class="when">2027 Q3 – Q4</div><h4>运营与经营贯通</h4><p>运营与财务成本对账打通，外包线上锁单结算，智核能力逐项开放，非住宅样板落地。</p></div>
+      <div class="card ti"><div class="when">2028</div><h4>集团全面推广</h4><p>全集团扩大应用，住宅、商办、公共、租赁多业态灵活配置，经营与运营联合问数。</p></div>
+      <div class="card ti star"><div class="when">2029</div><h4>成熟运行 · 行业复制</h4><p>集团内部成熟运行，沉淀产品与实施标准，具备面向行业复制输出的能力。</p></div>
+    </div>
+    <div class="guard-t reveal">四大落地保障</div>
+    <div class="guards" id="guards">
+      <div class="card guard"><b>01</b><h5>制度同步</h5><p>功能上线同步发布实操细则，线上一套标准。</p></div>
+      <div class="card guard"><b>02</b><h5>底数签字</h5><p>项目经理签字确认底数，数据真实可信。</p></div>
+      <div class="card guard"><b>03</b><h5>绩效挂钩</h5><p>使用率、准确率、闭环率纳入考核。</p></div>
+      <div class="card guard"><b>04</b><h5>一线减负</h5><p>以一线更轻松作为验收标准。</p></div>
+    </div>
+  </section>
+
+  <!-- 结尾 -->
+  <section id="end" data-sky="1" data-name="愿景">
+    <div class="end-t reveal">光屿</div>
+    <div class="end-s reveal">让每一个项目都被看见</div>
+    <p class="end-p reveal">每一束光，是一个项目；<br>光光相连，<em>有管理，更有温度</em>。</p>
+    <div class="touch reveal"><span class="ring"></span>轻触屏幕 · 点亮一个新项目<span>此刻光屿上有 <b id="lightCnt">0</b> 束光</span></div>
+  </section>
+</main>
+<footer>古北智服 · 光屿数智运营体系 · 2026.12<br>页面中的项目与数字为演示数据，用于展示交互效果</footer>
+
+<!-- 模块详情抽屉 -->
+<div id="sheet" aria-hidden="true"><div class="bk"></div><div class="pn" role="dialog"><div class="grab"></div><div id="sheetBody"></div><button class="sh-close" id="sheetClose">收起</button></div></div>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const DPR=Math.min(window.devicePixelRatio||1,2);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const NS="http://www.w3.org/2000/svg";
+const ease=k=>1-Math.pow(1-k,3);
+
+/* ================= 星空：每一束光是一个项目 ================= */
+const sky=$("#sky"),sx=sky.getContext("2d");
+let W=0,H=0,nodes=[],ripples=[],pointer={x:-999,y:-999,t:-9999},skyLv=1,skyTarget=1;
+function mkNode(x,y,born){return{x:x==null?Math.random()*W:x,y:y==null?Math.random()*H:y,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,r:Math.random()*1.3+.8,warm:Math.random()<.24,ph:Math.random()*6.28,born:born||0}}
+function skyResize(){
+  const pw=W,ph=H;W=innerWidth;H=innerHeight;sky.width=W*DPR;sky.height=H*DPR;sx.setTransform(DPR,0,0,DPR,0,0);
+  if(!nodes.length){const n=Math.round(Math.min(80,Math.max(38,W*H/8500)));for(let i=0;i<n;i++)nodes.push(mkNode());}
+  else if(pw&&ph){nodes.forEach(n=>{n.x*=W/pw;n.y*=H/ph})}
+  updLight();
+}
+function updLight(){const el=$("#lightCnt");if(el)el.textContent=nodes.length}
+function addNode(x,y){
+  const now=performance.now();const n=mkNode(x,y,now);n.warm=true;n.r=2.2;n.vx*=.4;n.vy*=.4;nodes.push(n);
+  ripples.push({x,y,t:now});if(nodes.length>160){nodes.splice(0,1)}updLight();
+}
+function drawSky(t){
+  requestAnimationFrame(drawSky);
+  skyLv+=(skyTarget-skyLv)*.05;
+  sx.clearRect(0,0,W,H);
+  const D=Math.min(135,W*.32),D2=D*D,len=nodes.length;
+  for(const n of nodes){n.x+=n.vx;n.y+=n.vy;if(n.x<-20)n.x=W+20;else if(n.x>W+20)n.x=-20;if(n.y<-20)n.y=H+20;else if(n.y>H+20)n.y=-20}
+  sx.lineWidth=.7;
+  for(let i=0;i<len;i++){const a=nodes[i];for(let j=i+1;j<len;j++){const b=nodes[j];const dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;if(d2<D2){const al=(1-d2/D2)*.34*skyLv;sx.strokeStyle=(a.warm&&b.warm)?"rgba(246,189,79,"+al+")":"rgba(80,200,240,"+al+")";sx.beginPath();sx.moveTo(a.x,a.y);sx.lineTo(b.x,b.y);sx.stroke()}}}
+  const pa=1-(t-pointer.t)/1800;
+  if(pa>0){sx.lineWidth=.9;for(const n of nodes){const dx=n.x-pointer.x,dy=n.y-pointer.y,d2=dx*dx+dy*dy;if(d2<160*160){const al=(1-d2/25600)*.7*pa;sx.strokeStyle="rgba(255,214,140,"+al+")";sx.beginPath();sx.moveTo(n.x,n.y);sx.lineTo(pointer.x,pointer.y);sx.stroke();n._near=Math.max(n._near||0,(1-d2/25600)*pa)}}}
+  for(const n of nodes){
+    const tw=.6+.4*Math.sin(t*.002+n.ph);const g=n.born?Math.max(.05,Math.min(1,(t-n.born)/700)):1;const near=n._near||0;n._near=near*.9;
+    const r=Math.max(.1,n.r*(1+near*1.3)*g);const al=(.35+.65*tw)*(.45+.55*skyLv);
+    const c=n.warm?"246,189,79":"120,225,255";
+    sx.fillStyle="rgba("+c+","+(al*.12)+")";sx.beginPath();sx.arc(n.x,n.y,r*4.5,0,6.283);sx.fill();
+    sx.fillStyle="rgba("+(n.warm?"255,236,190":"215,248,255")+","+al+")";sx.beginPath();sx.arc(n.x,n.y,r,0,6.283);sx.fill();
+  }
+  for(let i=ripples.length-1;i>=0;i--){const rp=ripples[i];const age=t-rp.t;if(age>1400){ripples.splice(i,1);continue}const k=age/1400;sx.strokeStyle="rgba(246,189,79,"+(1-k)*.8+")";sx.lineWidth=1.4;sx.beginPath();sx.arc(rp.x,rp.y,8+ease(Math.max(0,k))*90,0,6.283);sx.stroke()}
+}
+function setPointer(x,y){pointer.x=x;pointer.y=y;pointer.t=performance.now()}
+addEventListener("pointermove",e=>setPointer(e.clientX,e.clientY),{passive:true});
+addEventListener("pointerdown",e=>setPointer(e.clientX,e.clientY),{passive:true});
+addEventListener("touchmove",e=>{const p=e.touches[0];if(p)setPointer(p.clientX,p.clientY)},{passive:true});
+
+/* ================= 开场：粒子汇聚成岛 ================= */
+const intro=$("#intro"),ic=$("#introCanvas"),ix=ic.getContext("2d");
+let parts=[],iW=0,iH=0,icx=0,icy=0,S=0,introT0=0,ignT=0,introDone=false;
+function islandTop(x){const h1=.64*Math.exp(-Math.pow((x+.16)/.33,2)),h2=.46*Math.exp(-Math.pow((x-.38)/.25,2)),hull=.17*(1-x*x);return -Math.max(h1,h2,hull)-.025*Math.sin(x*15)*(1-x*x)}
+function mkPart(tx,ty,o){const a=Math.random()*6.283,rr=Math.max(iW,iH)*(.45+Math.random()*.7);return Object.assign({tx,ty,sx:iW/2+Math.cos(a)*rr,sy:iH/2+Math.sin(a)*rr,x:0,y:0,r:.8+Math.random()*.8,warm:Math.random()<.45,d:Math.random()*700,ph:Math.random()*6.283,beacon:false,refl:false},o||{})}
+function buildIsland(){
+  iW=innerWidth;iH=innerHeight;ic.width=iW*DPR;ic.height=iH*DPR;ix.setTransform(DPR,0,0,DPR,0,0);
+  S=Math.min(iW*.45,220);icx=iW/2;icy=iH*.42;parts=[];
+  const N=iW<420?430:600;let tries=0;const water=icy+.05*S;
+  while(parts.length<N&&tries<40000){tries++;const x=Math.random()*2-1,y=Math.random()*.76-.71;const top=islandTop(x),bot=.05*(1-x*x);if(y>top&&y<bot){const edge=(y-top)<.05;if(!edge&&Math.random()<.5)continue;parts.push(mkPart(icx+x*S,icy+y*S,{r:edge?1.4:.7+Math.random()*.7,beacon:Math.random()<.055}))}}
+  const base=parts.slice();
+  base.forEach((p,i)=>{if(i%3===0){parts.push(mkPart(p.tx,water+(water-p.ty)*.55,{refl:true,r:p.r*.8,warm:p.warm}))}});
+  for(let k=0;k<70;k++){parts.push(mkPart(icx+(Math.random()*2.8-1.4)*S,water+Math.random()*3,{refl:true,r:.6+Math.random()*.6,warm:Math.random()<.3}))}
+}
+function drawIntro(t){
+  if(introDone)return;
+  requestAnimationFrame(drawIntro);
+  const el=t-introT0;ix.clearRect(0,0,iW,iH);
+  const ig=ignT?Math.max(1,t-ignT):0;
+  const beacons=[];
+  for(const p of parts){
+    const k=Math.min(1,Math.max(0,(el-p.d)/1900)),e=ease(k);
+    p.x=p.sx+(p.tx-p.sx)*e;p.y=p.sy+(p.ty-p.sy)*e;
+    let x=p.x,y=p.y;
+    if(p.refl){x+=Math.sin(t*.002+p.ty*.15)*1.6}
+    if(ig){const s=1+ease(Math.min(1,ig/1000))*.6;x=icx+(x-icx)*s;y=icy+(y-icy)*s}
+    const fl=.55+.45*Math.sin(t*.003+p.ph);
+    let al=(p.refl?.26:.92)*e*fl;
+    if(ig)al=Math.min(1,al+.5)*(1-Math.min(1,ig/1000));
+    const c=ig?"255,220,150":(p.warm?"255,214,140":"150,235,255");
+    ix.fillStyle="rgba("+c+","+al+")";ix.beginPath();ix.arc(x,y,p.r*(p.beacon?1.8:1),0,6.283);ix.fill();
+    if(p.beacon&&!p.refl){beacons.push([x,y,e]);ix.fillStyle="rgba(246,189,79,"+(al*.18)+")";ix.beginPath();ix.arc(x,y,p.r*7,0,6.283);ix.fill()}
+  }
+  ix.lineWidth=.6;
+  for(let i=0;i<beacons.length;i++)for(let j=i+1;j<beacons.length;j++){const a=beacons[i],b=beacons[j],dx=a[0]-b[0],dy=a[1]-b[1],d=Math.sqrt(dx*dx+dy*dy);if(d<S*.55){ix.strokeStyle="rgba(246,189,79,"+((1-d/(S*.55))*.35*a[2]*b[2]*(ig?1-Math.min(1,ig/900):1))+")";ix.beginPath();ix.moveTo(a[0],a[1]);ix.lineTo(b[0],b[1]);ix.stroke()}}
+  if(ig){const k=Math.min(1,ig/1100);ix.strokeStyle="rgba(255,214,140,"+(1-k)+")";ix.lineWidth=2;ix.beginPath();ix.arc(icx,icy,Math.max(0,ease(k))*Math.max(iW,iH),0,6.283);ix.stroke();
+    ix.fillStyle="rgba(255,230,180,"+(.25*(1-k))+")";ix.fillRect(0,0,iW,iH)}
+  if(el>1900&&!intro.classList.contains("show-ui"))intro.classList.add("show-ui");
+}
+function ignite(){
+  if(ignT)return;ignT=performance.now();
+  setTimeout(()=>{intro.classList.add("out");document.body.classList.remove("locked");document.body.classList.add("ready");$$("#hero .reveal").forEach((e,i)=>setTimeout(()=>e.classList.add("in"),i*120));
+    for(let i=0;i<6;i++)setTimeout(()=>addNode(W*(.2+Math.random()*.6),H*(.25+Math.random()*.4)),300+i*160)},650);
+  setTimeout(()=>{introDone=true;intro.style.display="none"},1800);
+}
+intro.addEventListener("click",ignite);
+
+/* ================= 滚动：进度 / 导航 / 显现 ================= */
+const sections=$$("main section");
+const dots=$("#dots");
+sections.forEach(s=>{const b=document.createElement("button");b.setAttribute("aria-label",s.dataset.name);b.innerHTML="<span>"+s.dataset.name+"</span>";b.onclick=()=>s.scrollIntoView({behavior:"smooth"});dots.appendChild(b)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15,rootMargin:"0px 0px -6% 0px"});
+$$(".reveal").forEach(e=>{if(!e.closest("#hero"))io.observe(e)});
+function onScroll(){
+  const st=scrollY,mx=document.documentElement.scrollHeight-innerHeight;$("#bar").style.transform="scaleX("+(mx>0?st/mx:0)+")";
+  const mid=innerHeight*.5;let cur=0;sections.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<mid)cur=i});
+  $$("#dots button").forEach((b,i)=>b.classList.toggle("on",i===cur));
+  skyTarget=parseFloat(sections[cur].dataset.sky||".4");
+  // 时间轴
+  const tl=$("#tl"),r=tl.getBoundingClientRect(),line=innerHeight*.62;
+  const p=Math.max(0,Math.min(1,(line-r.top)/r.height));$("#railFill").style.height=(p*100)+"%";
+  $$("#tl .ti").forEach(ti=>ti.classList.toggle("lit",ti.getBoundingClientRect().top+20<line));
+}
+addEventListener("scroll",onScroll,{passive:true});
+const gio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");gio.unobserve(e.target)}}),{threshold:.3});
+gio.observe($("#guards"));
+
+/* ================= 01 全景 ================= */
+const INFO={
+  ops:{k:"一纵 · 核心产品",t:"光屿 · 运营平台",p:"物业项目运营与经营的主战场。9 大模块贯通项目、计划、调度、工单、品质、外包、经营与工作台，2027 年 5 月统一工单平台全面上线。",tags:["M01–M09","住宅先行 · 多业态配置","可独立部署"]},
+  base:{k:"一横 · 核心产品",t:"光屿 · 数据底座",p:"全集团的数据地基。统一主数据、统一身份权限、统一接口、统一指标口径，所有系统在这里对齐、连接、互信。",tags:["H01–H06","13 类核心主数据","11 条标准接口"],g:1},
+  ai:{k:"内生智能",t:"光屿 · 智核",p:"融入每个业务环节的 AI：会听会看，语音拍照即报事；会算会说，问数自带口径；会出主意，生成方案卡，由授权管理者一键确认执行。",tags:["规则优先 · 智能增强","敏感信息自动脱敏","评测达标 · 逐项开放"],g:1},
+  erp:{k:"光屿 · 连接",t:"企业经营系统",p:"ERP、OA、钉钉、财务系统各展所长：审批走 OA，核算走 ERP，考勤走钉钉，结果经数据底座实时回流光屿。",tags:["审批复用 OA","成本来自 ERP","钉钉单点考勤"]},
+  cx:{k:"光屿 · 连接",t:"业主服务入口",p:"客户通、小程序、400 与收费系统是面向业主的窗口：报修直达统一工单平台，进度与评价实时回传，收支信息透明公开。",tags:["报修直达工单","进度实时回传","信息公开透明"]},
+  l2:{k:"扩展能力",t:"即插即用能力菜单",p:"GIS 空间地图、IoT 告警、机器人协同、企业知识库、私有化大模型，按项目需要灵活装配，随业务成长持续扩展。",tags:["GIS 地图","IoT · 机器人","知识库 · 私有模型"]}
+};
+let mapAuto=true,mapTimer=null;
+function selectNode(k,user){
+  if(user){mapAuto=false;clearInterval(mapTimer)}
+  $$("#arch .node").forEach(n=>n.classList.toggle("active",n.dataset.k===k));
+  $("#aiRing").classList.toggle("on",k==="ai");
+  const g=$("#flowDots");g.innerHTML="";
+  $$("#arch .link").forEach(l=>{const on=l.dataset.a===k||l.dataset.b===k;l.classList.toggle("on",on);
+    if(on){for(let i=0;i<2;i++){const c=document.createElementNS(NS,"circle");c.setAttribute("r","2.8");c.setAttribute("fill",i?"#f6bd4f":"#bff6ff");
+      const am=document.createElementNS(NS,"animateMotion");am.setAttribute("dur","1.8s");am.setAttribute("repeatCount","indefinite");am.setAttribute("path",l.getAttribute("d"));am.setAttribute("begin",(i*.9)+"s");
+      if(l.dataset.b===k){am.setAttribute("keyPoints","0;1")}else{am.setAttribute("keyPoints","1;0")}am.setAttribute("keyTimes","0;1");am.setAttribute("calcMode","linear");
+      c.appendChild(am);g.appendChild(c);try{am.beginElement&&am.beginElement()}catch(e){}}}});
+  const d=INFO[k],box=$("#info");
+  box.innerHTML='<div class="k">'+d.k+'</div><h3>'+d.t+'</h3><p>'+d.p+'</p><div class="tags">'+d.tags.map(x=>'<span class="tag'+(d.g?' g':'')+'">'+x+'</span>').join("")+'</div>';
+  box.classList.remove("flash");void box.offsetWidth;box.classList.add("flash");
+}
+$$("#arch .node").forEach(n=>n.addEventListener("click",()=>selectNode(n.dataset.k,true)));
+selectNode("ops");
+const order=["ops","base","ai","cx","erp","l2"];let oi=0;
+new IntersectionObserver(es=>{es.forEach(e=>{clearInterval(mapTimer);if(e.isIntersecting&&mapAuto){mapTimer=setInterval(()=>{oi=(oi+1)%order.length;selectNode(order[oi])},3200)}})},{threshold:.4}).observe($("#mapWrap"));
+const mw=$("#mapWrap"),arch=$("#arch");
+function tilt(x,y){const r=mw.getBoundingClientRect();const px=(x-r.left)/r.width-.5,py=(y-r.top)/r.height-.5;arch.style.transform="rotateY("+(px*14)+"deg) rotateX("+(-py*10)+"deg)"}
+mw.addEventListener("pointermove",e=>tilt(e.clientX,e.clientY));
+mw.addEventListener("touchmove",e=>{const p=e.touches[0];tilt(p.clientX,p.clientY)},{passive:true});
+["pointerleave","touchend"].forEach(ev=>mw.addEventListener(ev,()=>arch.style.transform=""));
+
+/* ================= 02 矩阵 ================= */
+const ALL=["集团领导","事业部","项目经理","一线员工","品质客服"];
+const MODS=[
+ {k:"M01",n:"项目经营",f:"项目与经营责任",st:0,r:["集团领导","事业部","项目经理"],d:"以项目为经营单元，理清管哪些项目、谁来负责、目标是什么。",i:["项目档案与进退场全周期管理","组织与专业条线矩阵关系","经营责任单元与年度目标","投前测算基线导入，营销与实施透明对照","车位、广告点位等社区资源底数"]},
+ {k:"M02",n:"标准计划",f:"服务标准与运营计划",st:0,r:["事业部","项目经理"],d:"把服务标准变成每天可执行的计划。",i:["服务目录与带版本的作业规范","年、月、周巡检与岗位例行任务","项目与业态级参数规则：时限、证据、抽检比例","业委会周报、月报模板直出"]},
+ {k:"M03",n:"资源调度",f:"人员与区域资源调度",st:0,r:["事业部","项目经理","一线员工"],d:"让合适的人，在合适的时间，出现在合适的地方。",i:["岗位编制与排班","钉钉单点考勤，一次打卡全通","技能标签与当班负载","保绿一体跨岗、区域工程资源池调度"]},
+ {k:"M04",n:"统一工单",f:"统一工单平台",st:0,r:["项目经理","一线员工","品质客服"],star:1,d:"主动巡检、业主报修、自动告警，三源统一进入一套工单，2027 年 5 月全面上线。",i:["6 态主干流程，全集团一个标准","智核语音、拍照即报事","智能派单推荐，主管一键确认","现场实拍，定位与时间水印","交叉验收与风险动态抽检","二次报修、12345 自动升级"]},
+ {k:"M05",n:"工程设备",f:"工程设备与专业作业",st:1,r:["项目经理","一线员工"],d:"设备有档案，维修有闭环，保养有计划。",i:["设备与空间点位台账","故障报修与维修闭环","保养计划自动生成任务","常用耗材智能预填"]},
+ {k:"M06",n:"品质客服",f:"品质监督与客服协同",st:0,r:["事业部","项目经理","品质客服"],d:"品质看得见，客诉有回音。",i:["专业条线督导抽检，原始评分全程留痕","400 来电协同与重复报事合并","12345 投诉专项预警","基于实名房户的真实服务评价"]},
+ {k:"M07",n:"外包履约",f:"外包供方与履约",st:1,r:["事业部","项目经理"],d:"外包服务透明可管，结算有据可依。",i:["供方受控账号，专注本单位任务","保绿一体跨岗履约记录","供方考核标准","考勤与履约月底线上锁单结算"]},
+ {k:"M08",n:"经营分析",f:"预算成本与经营分析",st:1,r:["集团领导","事业部","项目经理"],d:"运营与经营打通，每一笔投入都能说清楚。",i:["投前测算、合同预算、实际成本三栏对照","预计、已承诺、已发生、已入账四态分列","偏差一键下钻到派单与执行","老旧小区质价提升证据链"]},
+ {k:"M09",n:"管理工作台",f:"分层工作台与综合绩效",st:0,r:["集团领导","事业部","项目经理","一线员工"],d:"集团、事业部、项目、班组，各看各的重点。",i:["分层工作台与优先关注矩阵","任意汇总数一键点到原始工单","周报、月报冻结快照一键导出","智核运营助手，方案卡人工确认","对齐监管维度的项目经理档案"]},
+ {k:"H01",n:"主数据",f:"统一主数据与编码",st:0,b:1,d:"13 类核心主数据，一个对象一个身份。",i:["组织、人员、项目、空间、设备、业户、供应商等","统一 ID 与业务层级编码双轨管理","房产空间以《房屋实测报告》为基准","版本与历史全程留痕"]},
+ {k:"H02",n:"身份权限",f:"统一身份与权限",st:0,b:1,d:"一次登录，按岗授权，调岗即时生效。",i:["对接统一门户与企业微信","组织、条线、跨项目精细授权","离职调岗权限即时收回","服务端逐项鉴权"]},
+ {k:"H03",n:"集成·工具",f:"统一集成与业务工具目录",st:0,b:1,d:"所有系统通过一个枢纽连接。",i:["API 网关与系统适配器","业务事件总线，自动重试补偿","统一业务工具目录，页面与智核同路同权","ERP、OA、钉钉、客户通、400 标准接入"]},
+ {k:"H04",n:"参数配置",f:"公共字典与参数配置",st:0,b:1,d:"住宅标准化，多业态灵活配置。",i:["业态模板：住宅、商办、公共、租赁","岗位标准与工单分类字典","集团与项目两级参数规则","智核能力三档开关"]},
+ {k:"H05",n:"统一指标",f:"唯一口径指标服务",st:0,b:1,d:"全集团一套口径，所有数字同源。",i:["集团比率统一按 ∑分子 ÷ ∑分母","成本四态对账","页面、报告、智核问数同一指标服务","汇总数一键点钻原始明细"]},
+ {k:"H06",n:"质量安全",f:"数据质量与智能安全",st:0,b:1,d:"数据真实可信，智能安全可控。",i:["主数据质量门禁与异常绑定拦截","智核外发脱敏：姓名、手机号自动代号化","静默评测达标后逐项开放","全链路审计留痕"]}
+];
+const STAGES=["2027.05 · 统一工单平台全面上线，住宅试点闭环运行，数据底座 6 大能力就绪。","2027 Q4 · 工程设备、外包履约、经营分析接入，运营与财务成本对账打通。","2028 · 15 大模块全集团推广，住宅、商办、公共、租赁多业态覆盖。","2029 · 集团内部成熟运行，产品与实施标准沉淀，具备行业复制能力。"];
+let role="全部",stage=3;
+function hexHTML(m,i){return '<button class="hex'+(m.b?' base':'')+(m.star?' star':'')+'" data-i="'+i+'" aria-label="'+m.f+'"><span class="in"><span class="code">'+m.k+'</span><span class="nm">'+m.n+'</span></span></button>'}
+function buildHive(){
+  const rows=[[0,1,2],[3,4,5],[6,7,8]],brows=[[9,10,11],[12,13,14]];
+  let h='<div class="hive-label"><b>光屿 · 运营平台</b><span>一纵 · 9 大模块</span></div>';
+  rows.forEach((r,ri)=>{h+='<div class="hrow '+(ri%2?'r':'l')+'">'+r.map(i=>hexHTML(MODS[i],i)).join("")+'</div>'});
+  h+='<div class="hive-label g"><b>光屿 · 数据底座</b><span>一横 · 6 大能力</span></div>';
+  brows.forEach((r,ri)=>{h+='<div class="hrow '+(ri%2?'r':'l')+'">'+r.map(i=>hexHTML(MODS[i],i)).join("")+'</div>'});
+  $("#hive").innerHTML=h;
+  $$("#hive .hex").forEach(x=>x.addEventListener("click",()=>openSheet(MODS[+x.dataset.i])));
+}
+function applyHive(){
+  let lit=0;
+  $$("#hive .hex").forEach(x=>{const m=MODS[+x.dataset.i];const on=m.st<=stage;const match=role==="全部"||m.b||m.r.includes(role);
+    x.classList.toggle("dim",!on||!match);x.classList.toggle("soft",on&&match&&role!=="全部"&&!!m.b);x.classList.toggle("lit",on&&match);if(on)lit++});
+  $("#litCnt").textContent=lit;$("#stageTxt").textContent=STAGES[stage];
+  $("#hive").classList.toggle("all",stage===3);
+  $$("#ticks span").forEach((s,i)=>s.classList.toggle("on",i===stage));
+  $("#stage").style.setProperty("--p",(stage/3*100)+"%");
+}
+function chips(el,list,cb,init){el.innerHTML=list.map(x=>'<button class="chip'+(x===init?' on':'')+'">'+x+'</button>').join("");$$("#"+el.id+" .chip").forEach((c,i)=>c.addEventListener("click",()=>{$$("#"+el.id+" .chip").forEach(o=>o.classList.remove("on"));c.classList.add("on");cb(list[i],i)}))}
+chips($("#roleChips"),["全部"].concat(ALL),v=>{role=v;applyHive()},"全部");
+$("#stage").addEventListener("input",e=>{stage=+e.target.value;applyHive();if(navigator.vibrate)navigator.vibrate(8)});
+buildHive();applyHive();
+// 首次进入时自动播放时间轴
+let hivePlayed=false;
+new IntersectionObserver(es=>es.forEach(async e=>{if(e.isIntersecting&&!hivePlayed){hivePlayed=true;for(let s=0;s<=3;s++){stage=s;$("#stage").value=s;applyHive();await sleep(900)}}}),{threshold:.35}).observe($("#hive"));
+
+function openSheet(m){
+  const sh=$("#sheet");sh.classList.toggle("gold",!!m.b);
+  const users=m.b?["全体用户","各业务系统"]:m.r;
+  $("#sheetBody").innerHTML='<div class="sh-code'+(m.b?' g':'')+'">'+m.k+' · '+(m.b?'光屿 · 数据底座':'光屿 · 运营平台')+'</div><h3>'+m.f+'</h3><p class="d">'+m.d+'</p><ul>'+m.i.map(x=>'<li>'+x+'</li>').join("")+'</ul><div class="sh-meta">'+users.map(u=>'<span class="tag">'+u+'</span>').join("")+'<span class="tag g">'+["2027.05 上线","2027 Q3–Q4 上线"][m.st]+'</span></div>';
+  sh.classList.add("open");sh.setAttribute("aria-hidden","false");
+}
+function closeSheet(){$("#sheet").classList.remove("open");$("#sheet").setAttribute("aria-hidden","true")}
+$("#sheet .bk").addEventListener("click",closeSheet);$("#sheetClose").addEventListener("click",closeSheet);
+(function(){let y0=null;const pn=$("#sheet .pn");pn.addEventListener("touchstart",e=>{y0=pn.scrollTop<=0?e.touches[0].clientY:null},{passive:true});pn.addEventListener("touchend",e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>70)closeSheet();y0=null},{passive:true})})();
+
+/* ================= 03 逻辑 ================= */
+$$("#seg button").forEach(b=>b.addEventListener("click",()=>{const p=+b.dataset.p;$$("#seg button").forEach(o=>o.classList.toggle("on",o===b));$("#seg .ind").style.transform="translateX("+(p*100)+"%)";$$(".panel").forEach((pn,i)=>pn.classList.toggle("on",i===p));if(p===2&&!chatInit)initChat()}));
+
+// A 一单闭环
+$("#wave").innerHTML=Array.from({length:22},(_,i)=>'<i style="animation-delay:'+(i*0.05%0.8).toFixed(2)+'s"></i>').join("");
+let tRun=false;
+function typeInto(el,text,sp){return new Promise(r=>{let i=0;(function tk(){el.textContent=text.slice(0,++i);if(i<text.length)setTimeout(tk,sp);else r()})()})}
+function resetTicket(){$("#bubble").classList.remove("in");$("#aiTag").classList.remove("in");$$("#fields .field").forEach(f=>f.classList.remove("in"));$$("#track .step").forEach(s=>s.classList.remove("on","cur"));$("#trackFill").style.height="0";$("#replay").classList.remove("in");$("#bubbleTxt").textContent=""}
+async function runTicket(){
+  if(tRun)return;tRun=true;resetTicket();
+  const mic=$("#micBtn");mic.classList.add("rec");$("#wave").classList.add("on");$("#micTip").textContent="正在聆听…";
+  await sleep(1500);mic.classList.remove("rec");$("#wave").classList.remove("on");$("#micTip").textContent="识别完成";
+  $("#bubble").classList.add("in");await typeInto($("#bubbleTxt"),"3号楼2单元电梯运行有异响，麻烦尽快来看看。",55);
+  await sleep(300);$("#aiTag").classList.add("in");
+  for(const f of $$("#fields .field")){await sleep(200);f.classList.add("in")}
+  await sleep(500);
+  const steps=$$("#track .step");
+  if(window.innerWidth<700)$("#track").scrollIntoView({behavior:"smooth",block:"center"});
+  for(let i=0;i<steps.length;i++){steps.forEach(s=>s.classList.remove("cur"));steps[i].classList.add("on","cur");$("#trackFill").style.height=(steps[i].offsetTop+16-30)+"px";await sleep(1150)}
+  steps[steps.length-1].classList.remove("cur");$("#replay").classList.add("in");$("#micTip").textContent="闭环完成 · 全程留痕";tRun=false;
+}
+$("#micBtn").addEventListener("click",runTicket);$("#replay").addEventListener("click",runTicket);
+
+// B 经营穿透
+const LV=["集团","事业部A","项目01","电梯类"];let lv=0;
+function crumbs(){$("#crumbs").innerHTML=LV.map((n,i)=>(i?'<i>›</i>':'')+'<button class="'+(i<lv?'on':'')+(i===lv?' cur':'')+'" data-l="'+i+'" '+(i>lv?'disabled style="opacity:.35"':'')+'>'+n+'</button>').join("");$$("#crumbs button").forEach(b=>b.addEventListener("click",()=>{const l=+b.dataset.l;if(l<=lv)drill(l)}))}
+function countUp(el,to,dec,dur){const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/dur);el.textContent=(to*ease(k)).toLocaleString("zh-CN",{minimumFractionDigits:dec,maximumFractionDigits:dec});if(k<1)requestAnimationFrame(f)})(t0)}
+function rowsHTML(list,max){return '<div class="rows">'+list.map((r,i)=>'<button class="drow'+(r.hot?' hot':'')+'" data-i="'+i+'"><div class="top"><span>'+r.n+' · <span class="num">'+r.v+'</span> 万</span><em>'+r.dv+'</em></div><div class="bar"><i data-w="'+(r.v/max*100)+'"></i></div>'+(r.hot?'<span class="go">点击下钻 ›</span>':'')+'</button>').join("")+'</div>'}
+function drill(l){
+  lv=l;crumbs();const b=$("#dbody");let h="";
+  if(l===0){h='<div class="dbody"><div class="dsub">集团 · 年度维修成本</div><div class="big"><b class="num" id="bigN">0</b><span>万元 · 预算执行 72%</span></div>'+rowsHTML([{n:"事业部A",v:486,dv:"+6.2%",hot:1},{n:"事业部B",v:432,dv:"+1.1%"},{n:"事业部C",v:368,dv:"−2.4%"}],500)+'</div>'}
+  if(l===1){h='<div class="dbody"><div class="dsub">事业部A · 各项目维修成本</div><div class="big"><b class="num" id="bigN">0</b><span>万元 · 偏差 +6.2%</span></div>'+rowsHTML([{n:"项目01",v:98,dv:"+18.4%",hot:1},{n:"项目02",v:76,dv:"+2.0%"},{n:"项目03",v:64,dv:"−3.1%"},{n:"项目04",v:52,dv:"+0.6%"}],110)+'</div>'}
+  if(l===2){h='<div class="dbody"><div class="dsub">项目01 · 成本四态（万元）</div><div class="four" id="four">'+[["预计",42.0,"#2fd9f4"],["已承诺",36.5,"#7aa7ff"],["已发生",39.8,"#f6bd4f"],["已入账",33.2,"#3ee0a1"]].map(x=>'<div><b class="num">'+x[1].toFixed(1)+'</b><span class="col" data-h="'+(x[1]/42*100)+'" style="background:linear-gradient(180deg,'+x[2]+',rgba(255,255,255,.05))"></span><small>'+x[0]+'</small></div>').join("")+'</div><div class="legend">四态分列，各有口径：计划估算 · 合同订单 · 现场发生 · 财务入账</div>'+rowsHTML([{n:"电梯类",v:12.6,dv:"+42%",hot:1},{n:"给排水",v:8.2,dv:"+3%"},{n:"公共照明",v:4.1,dv:"−1%"},{n:"门禁道闸",v:3.3,dv:"+0%"}],14)+'</div>'}
+  if(l===3){const wos=[["WO-1203","3号楼 · 钢丝绳检测更换",3.1],["WO-1196","3号楼 · 曳引机异响 · 更换轴承",2.4],["WO-1188","3号楼 · 门机故障 · 更换门机板",1.9],["WO-1176","3号楼 · 平层偏差调试",0.6],["WO-1150","5号楼 · 外呼按钮更换",0.3]];
+    h='<div class="dbody"><div class="dsub">电梯类 · 原始工单 9 单（显示 5 单）</div><div class="rows">'+wos.map((w,i)=>'<div class="wo" style="animation-delay:'+(i*0.08)+'s"><div><span>'+w[0]+'</span>'+w[1]+'</div><b>'+w[2]+' 万</b></div>').join("")+'</div><div class="verdict"><b>定位：</b>3 号楼电梯进入集中维修期，9 单中 6 单集中于此。<br><b>建议：</b>纳入下期预防性保养计划，提前储备配件。</div></div>'}
+  b.innerHTML=h;
+  const bn=$("#bigN");if(bn)countUp(bn,l===0?1286:486,0,900);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{$$("#dbody .bar i").forEach(i=>i.style.width=i.dataset.w+"%");$$("#dbody .col").forEach(c=>c.style.height=c.dataset.h*.78+"%")}));
+  $$("#dbody .drow.hot").forEach(r=>r.addEventListener("click",()=>drill(l+1)));
+  $$("#dbody .drow:not(.hot)").forEach(r=>r.addEventListener("click",()=>{r.animate([{transform:"translateX(0)"},{transform:"translateX(4px)"},{transform:"translateX(0)"}],{duration:220})}));
+}
+drill(0);
+
+// C 智核对话
+const QA=[
+ {q:"本月哪些项目需要重点关注？",a:"本月有 3 个项目需要重点关注：项目07 工单超时率上升；项目12 出现 2 起 12345 预警；项目03 电梯报修集中。",m:"口径：超时率 = ∑超时工单 ÷ ∑应完结工单 · 截至今日 18:00 · 点任意数字可查看原始工单",safe:"业主姓名、手机号已自动脱敏",plan:{t:"项目12 · 12345 预警专项整改",i:["项目经理牵头，24 小时内完成上门回访","48 小时内完成整改并由品质复核","结果同步事业部，纳入月度复盘"]}},
+ {q:"电梯报修为什么增加？",a:"电梯类报修集中在项目03 的 3 号楼，9 单中占 6 单；该电梯已运行 15 年，进入集中维修期。",m:"来源：统一工单平台 + 设备台账 · 统一指标服务",plan:{t:"3号楼电梯预防性保养",i:["本月内完成全面检测","纳入下期保养计划","提前储备易损配件"]}},
+ {q:"生成本周业委会周报",a:"已按统一口径生成《第 48 周物业服务周报》：报修 126 单，完结率 98.4%，巡检 312 次，业主好评率 96.1%。",m:"冻结快照 · 下载二次鉴权 · 与工作台数据完全一致",file:"第48周物业服务周报.pdf"}
+];
+let chatInit=false,busy=false;
+function addMsg(cls,html){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML=html;$("#msgs").appendChild(d);$("#msgs").scrollTop=1e6;return d}
+async function initChat(){chatInit=true;const m=addMsg("ai","");await typeInto(m,"您好，我是光屿·智核。项目运营、品质、经营的问题都可以问我，每一个数字都能追溯到原始工单。",22);
+  $("#presets").innerHTML=QA.map((x,i)=>'<button data-i="'+i+'">'+x.q+'</button>').join("");$$("#presets button").forEach(b=>b.addEventListener("click",()=>ask(+b.dataset.i)))}
+async function ask(i){
+  if(busy)return;busy=true;$("#presets").classList.add("busy");const x=QA[i];
+  addMsg("me",x.q);await sleep(300);
+  const ty=document.createElement("div");ty.className="msg ai typing";ty.innerHTML="<i></i><i></i><i></i>";$("#msgs").appendChild(ty);$("#msgs").scrollTop=1e6;
+  await sleep(1000);ty.remove();
+  const m=addMsg("ai","<span></span>");await typeInto(m.firstChild,x.a,24);
+  m.insertAdjacentHTML("beforeend",'<div class="meta">'+x.m+'</div>'+(x.safe?'<div class="safe">● '+x.safe+'</div>':''));$("#msgs").scrollTop=1e6;
+  await sleep(350);
+  if(x.plan){const p=document.createElement("div");p.className="plan";p.innerHTML='<div class="pt">方案卡 · 待授权确认</div><h5>'+x.plan.t+'</h5><ol>'+x.plan.i.map(s=>'<li>'+s+'</li>').join("")+'</ol><div class="pb"><button class="no">稍后处理</button><button class="ok">确认下发</button></div><div class="stamp">● 已下发至统一工单平台 · 确认人：授权管理者 · 全程留痕</div>';
+    $("#msgs").appendChild(p);$("#msgs").scrollTop=1e6;
+    p.querySelector(".ok").addEventListener("click",()=>{p.classList.add("done");if(navigator.vibrate)navigator.vibrate(15);$("#msgs").scrollTop=1e6});
+    p.querySelector(".no").addEventListener("click",()=>{p.classList.add("fly");setTimeout(()=>p.remove(),600)})}
+  if(x.file){const p=document.createElement("div");p.className="plan done";p.innerHTML='<div class="pt">产出物 · 已生成</div><h5>📄 '+x.file+'</h5><div class="stamp">● 已归档 · 可在工作台下载</div>';$("#msgs").appendChild(p);$("#msgs").scrollTop=1e6}
+  busy=false;$("#presets").classList.remove("busy");
+}
+
+/* ================= 04 效果 ================= */
+const ROLES=[
+ {n:"一线员工",b:"钉钉打一次卡，工单系统再打一次；纸质记录带回办公室再录一遍。",a:"打一次卡全通；说一句话就能报事；拍照即留证，台账自动生成。"},
+ {n:"项目经理",b:"数据分散在几个系统，月报靠手工拼表，问题靠人盯。",a:"一屏掌握全项目，异常优先推送，业委会月报一键生成。"},
+ {n:"集团领导",b:"各项目口径各异，汇总数字追溯困难。",a:"全集团一套口径，任何数字一键点到原始工单，管理一目了然。"},
+ {n:"业主",b:"报修后进度难查，收支情况了解有限。",a:"报修进度实时可查，收支公开透明，评价直达项目经理。"}
+];
+let ri=0;
+function setRole(i){ri=(i+ROLES.length)%ROLES.length;$("#screens").style.transform="translateX("+(-ri*100)+"%)";
+  $$("#effChips .chip").forEach((c,j)=>c.classList.toggle("on",j===ri));
+  const f=$("#flip");f.classList.remove("f");$("#fBefore").textContent=ROLES[ri].b;setTimeout(()=>{$("#fAfter").textContent=ROLES[ri].a;f.classList.add("f")},900);
+  $("#phone").style.transform="rotateY("+(ri%2?-6:6)+"deg)";setTimeout(()=>$("#phone").style.transform="",500)}
+chips($("#effChips"),ROLES.map(r=>r.n),(v,i)=>setRole(i),"一线员工");
+$("#flip").addEventListener("click",()=>$("#flip").classList.toggle("f"));
+(function(){let x0=null,y0=0;const st=$("#stage3d");st.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});st.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))setRole(ri+(dx<0?1:-1));x0=null},{passive:true})})();
+$("#heat").innerHTML=Array.from({length:24},(_,i)=>'<i style="opacity:'+[.2,.35,.5,.25,.8,.3,.6,.2,.4,.9,.3,.25,.5,.2,.7,.35,.3,.45,.2,.6,.25,.85,.3,.4][i]+';'+(i===9||i===21?'background:var(--warn)':'')+'"></i>').join("");
+(function(){const s=$("#miniMap");let h="";const pts=[];for(let i=0;i<26;i++)pts.push([12+Math.random()*196,10+Math.random()*98,Math.random()<.18]);
+  pts.forEach((a,i)=>pts.forEach((b,j)=>{if(j>i){const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d<42)h+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="rgba(47,217,244,'+(0.4*(1-d/42)).toFixed(2)+'" stroke-width=".6"/>'}}));
+  pts.forEach(p=>{h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(p[2]?3:1.8)+'" fill="'+(p[2]?'#ff8a5b':'#bff6ff')+'">'+(p[2]?'<animate attributeName="r" values="2;4;2" dur="1.6s" repeatCount="indefinite"/>':'')+'</circle>'});s.innerHTML=h})();
+setRole(0);
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$("#counters b[data-to]").forEach(b=>countUp(b,+b.dataset.to,0,1400));cio.disconnect()}}),{threshold:.4});cio.observe($("#counters"));
+
+/* ================= 结尾：点亮新项目 ================= */
+$("#end").addEventListener("click",e=>{addNode(e.clientX,e.clientY);if(navigator.vibrate)navigator.vibrate(10)});
+
+/* ================= 启动 ================= */
+skyResize();buildIsland();
+addEventListener("resize",()=>{skyResize();if(!introDone)buildIsland();onScroll()});
+introT0=performance.now();requestAnimationFrame(drawIntro);requestAnimationFrame(drawSky);onScroll();
+if(location.hash==="#skip")ignite();
+})();
+</script>
+</body>
+</html>
