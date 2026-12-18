@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>古北智服科技 · 2027年工作规划与预算思路汇报</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#0a1630;
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB",sans-serif;color:#13233f}
+:root{--navy:#0b2a5b;--blue:#1e5eff;--blue2:#e8efff;--orange:#ff7a00;--org2:#fff2e5;--green:#11a058;--grn2:#e3f6ec;--red:#e03a3a;--red2:#fdeaea;--gray:#5a6a86;--line:#d7e0ef;--bg:#f3f6fb}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;flex:none;position:relative;background:var(--bg);overflow:hidden;transform-origin:center center;box-shadow:0 0 60px rgba(0,0,0,.5)}
+.slide{position:absolute;inset:0 0 72px 0;display:none;flex-direction:column}
+.slide.active{display:flex;animation:fadeIn .45s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.slide.active .anim{animation:rise .55s ease both}
+.slide.active .d1{animation-delay:.1s}.slide.active .d2{animation-delay:.2s}.slide.active .d3{animation-delay:.3s}.slide.active .d4{animation-delay:.4s}.slide.active .d5{animation-delay:.5s}
+
+/* header */
+.hd{padding:34px 72px 16px;position:relative}
+.hd::before{content:"";position:absolute;left:0;top:40px;width:14px;height:96px;background:linear-gradient(var(--blue),var(--orange));border-radius:0 8px 8px 0}
+.tag{display:inline-block;font-size:24px;font-weight:700;color:var(--blue);background:var(--blue2);padding:4px 16px;border-radius:8px;letter-spacing:1px}
+.title{font-size:50px;font-weight:800;color:var(--navy);margin-top:10px;line-height:1.2}
+.sub{font-size:27px;color:var(--gray);margin-top:8px}
+.bd{flex:1;min-height:0;padding:12px 72px 22px;display:flex;flex-direction:column;gap:20px}
+.row{display:flex;gap:24px;min-height:0}
+.col{display:flex;flex-direction:column;gap:20px;min-height:0}
+.f1{flex:1;min-width:0}
+.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:24px 28px;box-shadow:0 6px 18px rgba(11,42,91,.06)}
+.h3{font-size:32px;font-weight:800;color:var(--navy)}
+.h4{font-size:28px;font-weight:800;color:var(--navy)}
+.txt{font-size:25px;line-height:1.55}
+.muted{color:var(--gray)}
+ul.b{list-style:none;font-size:25px;line-height:1.5}
+ul.b li{position:relative;padding-left:28px;margin:8px 0}
+ul.b li::before{content:"";position:absolute;left:4px;top:15px;width:11px;height:11px;border-radius:50%;background:var(--blue)}
+ul.b li b{color:var(--navy)}
+.banner{border-radius:16px;padding:18px 28px;font-size:28px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--navy),var(--blue));display:flex;align-items:center;gap:16px}
+.banner .ic{font-size:34px}
+.hl{color:var(--orange);font-weight:800}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:56px;border-radius:14px;background:var(--blue);color:#fff;font-size:28px;font-weight:800;padding:0 10px}
+.pill{display:inline-block;font-size:22px;font-weight:700;padding:4px 14px;border-radius:999px}
+.p-red{background:var(--red2);color:var(--red)}.p-grn{background:var(--grn2);color:var(--green)}.p-org{background:var(--org2);color:#c45a00}.p-blu{background:var(--blue2);color:var(--blue)}
+.click{cursor:pointer;transition:transform .2s,box-shadow .2s,opacity .2s,border-color .2s}
+.click:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(30,94,255,.18);border-color:var(--blue)}
+.hint{font-size:22px;color:#8a98b2}
+.hint::before{content:"👆 "}
+/* focus groups */
+.fxg.has-on .fx{opacity:.38}
+.fxg.has-on .fx.on{opacity:1;border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,122,0,.25),0 14px 30px rgba(0,0,0,.12)}
+
+/* footer nav */
+#nav{position:absolute;left:0;right:0;bottom:0;height:72px;background:var(--navy);display:flex;align-items:center;padding:0 28px;gap:18px;color:#cfe0ff;font-size:22px;z-index:20}
+#nav .brand{font-weight:700;color:#fff;white-space:nowrap}
+#chapters{flex:1;display:flex;gap:8px;justify-content:center}
+#chapters button{background:transparent;border:2px solid transparent;color:#a9bde6;font-size:21px;padding:6px 14px;border-radius:10px;cursor:pointer;font-family:inherit;white-space:nowrap}
+#chapters button.on{background:rgba(255,255,255,.12);border-color:#5d8bff;color:#fff;font-weight:700}
+.nbtn{background:rgba(255,255,255,.1);border:0;color:#fff;font-size:24px;width:52px;height:46px;border-radius:10px;cursor:pointer;font-family:inherit}
+.nbtn:hover{background:var(--blue)}
+.nbtn.w{width:auto;padding:0 16px;font-size:21px}
+#pg{font-size:26px;font-weight:800;color:#fff;min-width:92px;text-align:center;font-variant-numeric:tabular-nums}
+#prog{position:absolute;left:0;bottom:72px;height:6px;background:linear-gradient(90deg,var(--blue),var(--orange));transition:width .4s;z-index:21}
+
+/* modal & overview */
+#modal,#overview{position:absolute;inset:0;background:rgba(6,18,40,.72);display:none;align-items:center;justify-content:center;z-index:50}
+#modal.show,#overview.show{display:flex}
+#modalBox{background:#fff;border-radius:26px;width:1300px;max-height:860px;overflow:auto;padding:48px 60px;position:relative;animation:rise .3s ease;border-top:12px solid var(--orange)}
+#modalBox .close{position:absolute;right:26px;top:20px;font-size:44px;color:#8a98b2;cursor:pointer;background:none;border:0}
+#modalBox .mt{font-size:44px;font-weight:800;color:var(--navy);margin-bottom:22px}
+#modalBox ul.b{font-size:30px}
+#modalBox ul.b li::before{top:18px}
+#modalBox .cons{margin-top:26px;font-size:30px;font-weight:700;background:var(--red2);color:var(--red);padding:18px 24px;border-radius:14px}
+#ovGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;width:1700px}
+.ov{background:#fff;border-radius:18px;padding:22px 24px;cursor:pointer;min-height:150px;border:3px solid transparent}
+.ov:hover,.ov.cur{border-color:var(--orange)}
+.ov .n{font-size:22px;color:var(--blue);font-weight:800}.ov .t{font-size:26px;font-weight:800;color:var(--navy);margin-top:6px;line-height:1.35}
+
+/* cover */
+.cover{background:radial-gradient(1200px 700px at 85% 10%,#2f6bff55,transparent),linear-gradient(135deg,#071a3d 0%,#0b2a5b 55%,#123f8a 100%);color:#fff;inset:0 0 72px 0}
+.cover .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:60px 60px}
+.agenda{display:flex;flex-direction:column;gap:18px}
+.ag{display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:18px;padding:20px 26px;font-size:32px;font-weight:700;cursor:pointer;transition:.2s}
+.ag:hover{background:rgba(255,122,0,.25);border-color:var(--orange);transform:translateX(-8px)}
+.ag .no{width:58px;height:58px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
+.chip{display:inline-block;font-size:28px;padding:10px 22px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);margin:0 12px 12px 0}
+
+/* system map */
+.sys{flex:1;display:flex;flex-direction:column;border-top:10px solid var(--blue);padding:20px 22px}
+.sys .nm{font-size:27px;font-weight:800;color:var(--navy);line-height:1.3}
+.sys ul.b{font-size:22px}
+.sys ul.b li{margin:5px 0}
+.warn{margin-top:auto;line-height:1.3;font-size:22.5px;font-weight:700;color:var(--red);background:var(--red2);border-radius:10px;padding:8px 12px}
+.link{flex:none;width:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.link span{font-size:22px;font-weight:800;color:var(--red);writing-mode:vertical-rl;letter-spacing:4px;background:var(--red2);padding:10px 4px;border-radius:8px}
+.link i{display:block;width:100%;height:0;border-top:4px dashed var(--red)}
+
+/* pains */
+.pain{display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.pain .no{position:absolute;right:20px;top:4px;font-size:110px;font-weight:900;color:#eef3fc;z-index:0}
+.pain>*{position:relative;z-index:1}
+
+/* house */
+.roof{height:130px;background:linear-gradient(180deg,#ff9a3d,#ff7a00);clip-path:polygon(50% 0,100% 100%,0 100%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;color:#fff;font-size:25px;font-weight:800}
+.layer{border-radius:16px;padding:16px 20px;border:3px solid transparent}
+.l-top{background:#fff7ee;border-color:#ffd3a6}
+.l-mid{background:#eaf1ff;border-color:#bcd0ff;font-size:25px;font-weight:700;color:var(--navy);text-align:center}
+.l-bot{background:var(--navy);color:#fff}
+.lt{font-size:25px;font-weight:800;margin-bottom:12px}
+.furn{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fu{background:#fff;border-radius:12px;padding:12px 14px;border:2px solid #ffe1c2}
+.fu .a{font-size:25px;font-weight:800;color:#b85300}
+.fu .b2{font-size:21.5px;color:var(--gray);margin:4px 0;line-height:1.35}
+.fu .c{font-size:21.5px;font-weight:700;color:var(--green)}
+.pillar{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);border-radius:14px;padding:14px 18px}
+.pillar .a{font-size:30px;font-weight:800;color:#ffd08a}
+.pillar .b2{font-size:22.5px;margin-top:6px;line-height:1.45}
+.acc{border-left:8px solid var(--blue)}
+.acc .q{font-size:27px;font-weight:800;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.acc .q::after{content:"＋";color:var(--blue);font-size:30px}
+.acc.open .q::after{content:"－"}
+.acc .a{max-height:0;overflow:hidden;transition:max-height .35s;font-size:24px;line-height:1.55;color:#33435f}
+.acc.open .a{max-height:400px;margin-top:10px}
+
+/* roles */
+.role{flex:1;display:flex;flex-direction:column;gap:14px;border-top:10px solid var(--blue)}
+.role .em{font-size:76px;line-height:1}
+.role .who{font-size:24px;color:var(--gray);font-weight:700}
+.role .k{font-size:36px;font-weight:900;color:var(--navy)}
+.role ul.b{font-size:25px}
+
+/* plus/minus */
+.pm-h{display:flex;align-items:center;gap:18px;margin-bottom:10px}
+.pm-s{width:64px;height:64px;border-radius:16px;color:#fff;font-size:46px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
+.mi{display:flex;gap:16px;padding:12px 0;border-bottom:2px dashed var(--line)}
+.mi:last-child{border-bottom:0}
+.mi .t{font-size:26px;font-weight:800;color:var(--navy)}
+.mi .d{font-size:22.5px;color:#3c4c68;line-height:1.45;margin-top:4px}
+.outcome{margin-top:auto;font-size:25px;font-weight:800;border-radius:14px;padding:14px 20px}
+
+/* gantt */
+.gantt{display:grid;grid-template-columns:330px repeat(4,1fr);background:#fff;border-radius:20px;border:2px solid var(--line);overflow:hidden}
+.gh{background:var(--navy);color:#fff;font-size:23px;font-weight:800;padding:14px 12px;text-align:center;line-height:1.3}
+.gh small{display:block;font-size:21px;color:#ffd08a;font-weight:700}
+.gl{font-size:25px;font-weight:800;color:var(--navy);padding:0 18px;display:flex;align-items:center;border-top:2px solid var(--line);cursor:pointer}
+.gtrack{grid-column:2/6;position:relative;border-top:2px solid var(--line);height:84px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 2px),var(--line) calc(25% - 2px),var(--line) 25%)}
+.bar{position:absolute;top:12px;height:60px;border-radius:12px;color:#fff;font-size:21.5px;font-weight:700;display:flex;align-items:center;padding:0 14px;line-height:1.2;transform-origin:left;transition:filter .2s}
+.slide.active .bar{animation:grow .7s ease both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.grow-dim .gtrack:not(.on) .bar,.grow-dim .gl:not(.on){opacity:.3}
+.ms{position:absolute;top:-2px;bottom:0;left:50%;border-left:4px dashed var(--red);z-index:0}.bar{z-index:1}
+.ms span{position:absolute;top:-2px;left:8px;font-size:21px;font-weight:800;color:#fff;background:var(--red);padding:2px 10px;border-radius:8px;white-space:nowrap}
+.yr{flex:1;cursor:pointer;border-top:10px solid var(--line)}
+.yr.on{border-top-color:var(--orange);background:#fffaf4}
+.yr .y{font-size:30px;font-weight:900;color:var(--navy)}
+.yr .y span{color:var(--orange)}
+.yr .d{font-size:23px;color:#3c4c68;line-height:1.5;margin-top:8px}
+
+/* org */
+.node{background:#fff;border:3px solid var(--line);border-radius:18px;padding:18px 22px;text-align:center}
+.node .n1{font-size:30px;font-weight:900;color:var(--navy)}
+.node .n2{font-size:25px;color:var(--gray);margin-top:6px;line-height:1.4}
+.vline{width:4px;background:#9fb4d8;margin:0 auto}
+.people{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.pp{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px}
+.pp.o{background:var(--blue2)}.pp.n{background:var(--org2);box-shadow:0 0 0 3px var(--orange)}.pp.h{background:var(--grn2)}
+
+/* budget */
+.kpi{flex:1;padding:18px 24px;border-top:10px solid var(--blue)}
+.kpi .l{font-size:23px;font-weight:700;color:var(--gray)}
+.kpi .v{font-size:58px;font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.15;margin-top:4px}
+.kpi .v small{font-size:28px;margin-left:4px}
+.kpi .s{font-size:21.5px;color:#3c4c68;margin-top:4px;line-height:1.4}
+.tabs{display:flex;gap:12px}
+.tabs button{font-family:inherit;font-size:25px;font-weight:800;padding:10px 24px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--gray);cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tpane{display:none;flex:1;min-height:0}
+.tpane.on{display:flex}
+table.bt{width:100%;border-collapse:separate;border-spacing:0;font-size:25px}
+table.bt th{background:var(--navy);color:#fff;padding:12px 14px;font-weight:800;text-align:right}
+table.bt th:first-child{text-align:left;border-radius:12px 0 0 0}
+table.bt th:last-child{border-radius:0 12px 0 0}
+table.bt td{padding:11px 14px;border-bottom:2px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;background:#fff}
+table.bt td:first-child{text-align:left;font-weight:700}
+table.bt tr.r{cursor:pointer}
+table.bt tr.r:hover td{background:#f3f7ff}
+table.bt tr.sel td{background:#fff3e6 !important}
+table.bt tr.sub td{background:#eef3fc;font-weight:800;color:var(--navy)}
+table.bt tr.tot td{background:#0b2a5b;color:#fff;font-weight:900}
+table.bt tr.tot.sel td{background:#c45a00 !important}
+.detail{border-left:10px solid var(--orange)}
+.detail .dn{font-size:30px;font-weight:900;color:var(--navy)}
+.detail .dv{display:flex;gap:14px;margin:14px 0}
+.detail .dv div{flex:1;background:var(--bg);border-radius:12px;padding:10px 12px;text-align:center}
+.detail .dv b{display:block;font-size:34px;color:var(--navy);font-variant-numeric:tabular-nums}
+.detail .dv span{font-size:21px;color:var(--gray)}
+.detail .dt{font-size:24.5px;line-height:1.6;color:#2b3b57}
+.cmp{flex:1;display:flex;flex-direction:column;gap:10px}
+.cmp .h{font-size:28px;font-weight:900}
+.cmp .big{font-size:24px;font-weight:700;padding:10px 14px;border-radius:12px}
+.cmp ul.b{font-size:24px}
+.barsv{width:420px;flex:none;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:10px 0}
+.vb{display:flex;align-items:flex-end;gap:22px;height:430px;justify-content:center}
+.vbi{width:104px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.vbi .bb{width:100%;border-radius:12px 12px 0 0;transition:height 1s ease;height:0}
+.vbi .vv{font-size:26px;font-weight:900;margin-bottom:6px;color:var(--navy)}
+.vbl{display:flex;gap:22px;justify-content:center}
+.vbl div{width:104px;text-align:center;font-size:21px;font-weight:700;color:var(--gray);line-height:1.3}
+
+/* stairs */
+.stairs{display:flex;align-items:flex-end;gap:18px;height:330px}
+.st{flex:1;border-radius:18px 18px 0 0;color:#fff;padding:20px 22px;display:flex;flex-direction:column;justify-content:flex-start;cursor:pointer;transition:.25s}
+.st:hover{filter:brightness(1.1)}
+.st .s1{font-size:23px;font-weight:700;opacity:.9}
+.st .s2{font-size:31px;font-weight:900;margin-top:8px;line-height:1.3}
+.gauge{display:flex;align-items:center;gap:16px}
+.gauge svg{flex:none}
+.gauge .gl2{font-size:24px;font-weight:800;color:var(--navy);line-height:1.3}
+.gauge .gl2 small{display:block;font-size:21px;color:var(--gray);font-weight:600}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.fw{border-top:10px solid var(--blue)}
+.fw .t{font-size:27px;font-weight:900;color:var(--navy)}
+.fw .d{font-size:22.5px;line-height:1.5;color:#33435f;margin-top:8px}
+
+/* asks */
+.ask{flex:1;display:flex;flex-direction:column;gap:14px;border-top:12px solid var(--blue);position:relative}
+.ask .no{font-size:24px;font-weight:900;color:var(--blue)}
+.ask .node2{font-size:22.5px;font-weight:800}
+.ask .t{font-size:38px;font-weight:900;color:var(--navy);line-height:1.3}
+.ask .d{font-size:28px;line-height:1.55;color:#33435f}
+.ask .co{margin-top:auto;font-size:24px;color:var(--gray);border-top:2px dashed var(--line);padding-top:12px}
+.ask .ok{position:absolute;right:20px;top:16px;font-size:24px;font-weight:900;color:var(--green);border:3px solid var(--green);border-radius:10px;padding:2px 12px;transform:rotate(8deg);display:none}
+.ask.done .ok{display:block}
+.ask.done{border-top-color:var(--green)}
+.thanks{font-size:46px;font-weight:900;text-align:center;color:var(--navy);padding:18px;border-radius:18px;background:linear-gradient(90deg,#fff3e6,#e8efff)}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- ===== 1 封面 ===== -->
+<section class="slide cover" data-title="封面 · 计划与预算汇报" data-ch="0">
+  <div class="grid"></div>
+  <div style="position:relative;display:flex;height:100%;padding:90px 100px 60px;gap:80px">
+    <div style="flex:1.35;display:flex;flex-direction:column">
+      <div class="anim" style="font-size:30px;font-weight:700;color:#ffd08a;letter-spacing:4px">2027 年计划与预算汇报会</div>
+      <div class="anim d1" style="font-size:86px;font-weight:900;line-height:1.2;margin-top:28px">古北智服科技<br>筹建与数字化转型</div>
+      <div class="anim d2" style="font-size:58px;font-weight:800;color:#8fb3ff;margin-top:18px">计划与预算汇报</div>
+      <div class="anim d3" style="margin-top:44px">
+        <span class="chip">跑通自身核心业务</span><span class="chip">核心薄自研筑底</span><span class="chip">外围借鸡生蛋</span><span class="chip">科技资质前置布局</span>
+      </div>
+      <div class="anim d4" style="margin-top:auto;font-size:30px;color:#cfe0ff">汇报人：<b style="color:#fff">张敏杰</b>　｜　日期：2026 年 12 月 16 日</div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div class="anim d1" style="font-size:28px;color:#a9bde6;margin-bottom:18px;font-weight:700">汇报目录（点击跳转）</div>
+      <div class="agenda">
+        <div class="ag anim d2" data-go="2"><span class="no">1</span>聚焦目标</div>
+        <div class="ag anim d3" data-go="3"><span class="no">2</span>梳理现状 + 整体规划</div>
+        <div class="ag anim d4" data-go="7"><span class="no">3</span>2027 实施计划</div>
+        <div class="ag anim d5" data-go="10"><span class="no">4</span>2027 年科技公司预算</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2 目标 ===== -->
+<section class="slide" data-title="目标：跑通自身核心业务，逐步形成科技公司核心产品" data-ch="1">
+  <div class="hd"><span class="tag">第一章 · 目标</span>
+    <div class="title">跑通自身核心业务，逐步形成科技公司核心产品</div>
+    <div class="sub">2027 年聚焦内部核心落地、存量系统梳理与高新技术企业的前置准备</div></div>
+  <div class="bd"><div class="row f1 fxg">
+    <div class="card col f1 click fx anim d1">
+      <div style="display:flex;gap:18px;align-items:center"><span class="badge">01</span><div><div class="h3">业务目标：先跑通自己，再稳步扩面</div><div class="txt muted">回归管理本质，解决一线与运管最迫切的痛点</div></div></div>
+      <ul class="b" style="font-size:27px">
+        <li><b>聚焦自身不分散：</b>暂不铺复杂外延项目，集中核心力量把古北物业内部核心运营管理先跑通、跑顺；围绕 27 年“进中做强”，同步支撑运营模式升级带来的系统升级。</li>
+        <li><b>小谷协同系统切换：</b>在小谷合同到期前平稳切换，让日常报修、实名考勤排班和基础管理真正落地见效。</li>
+        <li><b>三年内部做实做成熟：</b></li>
+      </ul>
+      <div style="display:flex;gap:10px;align-items:stretch;margin-top:-6px">
+        <div class="pill p-blu" style="flex:1;font-size:22px;text-align:center;padding:10px">2027<br>筑底核心技术</div><div style="font-size:30px;color:var(--blue);align-self:center">➜</div>
+        <div class="pill p-org" style="flex:1.3;font-size:22px;text-align:center;padding:10px">2028 扩面多业态<br>住宅+非住宅+城区治理</div><div style="font-size:30px;color:var(--blue);align-self:center">➜</div>
+        <div class="pill p-grn" style="flex:1.3;font-size:22px;text-align:center;padding:10px">2029 集团内部成熟<br>架构预留可扩展标准</div>
+      </div>
+      <div class="banner" style="margin-top:auto;font-size:25px"><span class="ic">🎯</span>核心“薄”自研 · 一线用得顺手 · 运管减负省心 · 管理层看到穿透原始工单的真数据</div>
+    </div>
+    <div class="card col f1 click fx anim d2">
+      <div style="display:flex;gap:18px;align-items:center"><span class="badge" style="background:var(--orange)">02</span><div><div class="h3">经营目标：从“纯花钱”转向</div><div class="txt" style="color:var(--orange);font-weight:800">“有资产、懂技术、会运营”</div></div></div>
+      <ul class="b" style="font-size:27px">
+        <li><b>财务对标清晰：</b>拉清 2026 年信息化全口径成本，建立科技公司独立核算方式。</li>
+        <li><b>科技资质布局：</b>2027 年推进科技型中小企业评价入库、研究上海市技术创新资金；力争 2 年内（2028 年）达到高新技术企业认定要求，长期冲刺专精特新。</li>
+        <li><b>房管家稳健托底：</b>独立 6 人团队、独立核算、不占用核心自研资源，平稳完成交割交付、基本实现自负盈亏；长期建立本市房屋 / 物业数据底座运营能力，赋能古北物业集团业务。</li>
+      </ul>
+      <div class="banner" style="margin-top:auto;font-size:25px;background:linear-gradient(90deg,#c45a00,var(--orange))"><span class="ic">💡</span>既有自主核心软件资产、能拿研发税惠与科技政策扶持，又能运营数字化服务方案</div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== 3 现状 ===== -->
+<section class="slide" data-title="现状全景：存量系统与团队真实家底" data-ch="2">
+  <div class="hd"><span class="tag">第二章 · 摸清家底</span>
+    <div class="title">现状全景：12 月摸底看到的存量系统与团队真实家底</div>
+    <div class="sub">已逐人完成团队一对一沟通并全面盘点现有系统 —— 肯定基础保障，直面结构割裂</div></div>
+  <div class="bd">
+    <div style="font-size:24px;font-weight:800;color:var(--gray)">图1：现有信息化系统格局 —— 不同年代、不同厂商拼盘，中间断线多 <span class="hint" style="font-weight:400">点击系统卡片可聚焦</span></div>
+    <div class="row fxg" style="gap:0">
+      <div class="card sys click fx anim d1"><div class="nm">💰 财务总账<br><span style="font-size:22px;color:var(--gray)">用友 NC</span></div>
+        <ul class="b"><li>集团统一财务记账核算</li><li>与前端收费尚未自动推凭</li></ul><div class="warn">▲ 仍需人工核对录入单据</div></div>
+      <div class="link"><i></i><span>手工录</span><i></i></div>
+      <div class="card sys click fx anim d2"><div class="nm">🧾 收费 / 合同 / OA<br><span style="font-size:22px;color:var(--gray)">新视窗 V8 + V10</span></div>
+        <ul class="b"><li>V8 跑收费，V10 跑合同 / OA / E签宝</li><li>V8 与 V10 割裂，盖章需导出再上传</li><li>房产底数统一难，二开叠加年运维</li></ul><div class="warn">▲ 运维费滚雪球（梳理中）</div></div>
+      <div class="link"><i></i><span>不通</span><i></i></div>
+      <div class="card sys click fx anim d3"><div class="nm">🛠️ 一线工单与考勤<br><span style="font-size:22px;color:var(--gray)">小谷 + 钉钉</span></div>
+        <ul class="b"><li>小谷管报修/巡检，钉钉管考勤</li><li>双打卡、微信群手工抄表</li><li>二开报价高、难贴合古北规则，响应不足</li></ul><div class="warn">▲ 2027年5月合同到期（切换窗口）</div></div>
+      <div class="link"><i></i><span>割裂</span><i></i></div>
+      <div class="card sys click fx anim d4"><div class="nm">📱 对客服务端<br><span style="font-size:22px;color:var(--gray)">多入口</span></div>
+        <ul class="b"><li>客户通 + 古北管家</li><li>旧“古北生活”（依托新视窗）</li><li>定位重叠，客户底数无法统一</li></ul><div class="warn">▲ 旧古北生活投入高、效益不明显</div></div>
+    </div>
+    <div class="row">
+      <div class="card f1 anim d4" style="border-left:10px solid var(--blue)"><div class="h4">📊 既有数据大屏与财务主题库（南洋万邦 · 前置库）</div>
+        <ul class="b" style="font-size:23px"><li><b>已落地：</b>财务独立核算表减轻手工报表，历史合同已结清、源码可收回</li><li><b>真实底数：</b>各厂商分别管表推数，无统一主数据治理</li><li><b>2027 结论：</b>外包主题库不再续签，收归古北自主底座</li></ul></div>
+      <div class="card f1 anim d5" style="border-left:10px solid var(--green)"><div class="h4">👥 原信息技术部团队（8 人 · 已全员一对一）</div>
+        <ul class="b" style="font-size:23px"><li><b>既有基础：</b>熟悉历史系统与业务脉络，日常保障稳定</li><li><b>当前短板：</b>偏被动运维，缺自有核心架构与研发抓手</li><li><b>管理定调：</b>稳定为主、微调分工，引入薄研发带动骨干升级</li></ul></div>
+    </div>
+    <div class="banner anim d5"><span class="ic">🔎</span>摸底总判断：系统花费不少，但属于<span class="hl">“多厂商拼接孤岛”</span>—— 亟需形成属于古北自己的“统一底座”</div>
+  </div>
+</section>
+
+<!-- ===== 4 痛点 ===== -->
+<section class="slide" data-title="碰到的问题：为什么建议换一种打法？" data-ch="2">
+  <div class="hd"><span class="tag">第二章 · 摸清家底</span>
+    <div class="title">碰到的问题：为什么建议换一种打法？</div>
+    <div class="sub">四大结构性痛点倒逼转型：既不能继续被厂商绑死，也不能盲目重资产全自研 <span class="hint">点击卡片查看详情</span></div></div>
+  <div class="bd">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1">
+      <div class="card pain click anim d1" data-modal="m-p1"><span class="no">01</span>
+        <div><span class="pill p-red">痛点 01 · 卡脖子风险</span></div>
+        <div class="h3">🔒 外部厂商绑定重，改不动、钱越花越多</div>
+        <div class="txt muted">小谷 2027年5月到期、二开报价极高；新视窗等老系统运维费逐年叠加</div>
+        <div class="txt" style="margin-top:auto;color:var(--red);font-weight:700">后果：永远为“打补丁”买单，主动权握在别人手里</div></div>
+      <div class="card pain click anim d2" data-modal="m-p2"><span class="no">02</span>
+        <div><span class="pill p-org">痛点 02 · 数据孤岛 · 影响管理决策</span></div>
+        <div class="h3">🧩 数据底数不统一，人工导表对账消耗大</div>
+        <div class="txt muted">房产、业户、人员、项目信息分散在收费、工单、对客多个系统</div>
+        <div class="txt" style="margin-top:auto;color:var(--red);font-weight:700">后果：报表大屏容易变成“手工改数工程”</div></div>
+      <div class="card pain click anim d3" data-modal="m-p3"><span class="no">03</span>
+        <div><span class="pill p-blu">痛点 03 · 落地难穿透 · 一线与运管最痛</span></div>
+        <div class="h3">📵 一线操作繁琐，管理过程抓不住、易“两张皮”</div>
+        <div class="txt muted">多端切换、重复打卡、微信群派单；主管月底翻群抄 Excel</div>
+        <div class="txt" style="margin-top:auto;color:var(--red);font-weight:700">后果：难以支撑“进中做强”（直管工单化、保绿 OBC）</div></div>
+      <div class="card pain click anim d4" data-modal="m-p4"><span class="no">04</span>
+        <div><span class="pill p-grn">痛点 04 · 纯成本中心 · 财务与政策缺失</span></div>
+        <div class="h3">💸 纯后台费用支出，无自主资产、无政策红利</div>
+        <div class="txt muted">信息化支出全落在物业主体，沉淀不下知识产权，享受不到税惠</div>
+        <div class="txt" style="margin-top:auto;color:var(--red);font-weight:700">后果：只换牌子不建能力，摆脱不了“纯花钱部门”</div></div>
+    </div>
+    <div class="banner anim d5"><span class="ic">✅</span>核心结论：继续零敲碎打买外部软件，治标不治本 —— 必须转向<span class="hl">“核心薄自研 + 外围借鸡生蛋”</span>的新打法</div>
+  </div>
+  <template id="m-p1"><div class="mt">痛点 01 · 卡脖子风险：外部厂商绑定重</div><ul class="b"><li><b>面临退场切换：</b>现场核心工单“小谷”将于 2027 年 5 月到期，二开响应度低、报价极高，且无法适配古北精细化管理规则。</li><li><b>运维费滚雪球：</b>老系统按项目授权与历年二开逐年叠加年运维费（如新视窗）；部分旧平台（如旧古北生活）投入高、产出极低。</li></ul><div class="cons">后果：继续全外采，公司永远为“打补丁”买单，且核心主动权握在别人手里。</div></template>
+  <template id="m-p2"><div class="mt">痛点 02 · 数据孤岛：底数不统一</div><ul class="b"><li><b>多头维护：</b>同一套房产、业户、人员和项目信息分散在收费、工单、对客等多个系统里，缺乏全公司唯一权威底账。</li><li><b>手工搬砖：</b>跨系统衔接依赖人工导出 Excel 再录入（如前端收费与财务总账），耗时且难保证上下口径一致。</li></ul><div class="cons">后果：没有统一底数底座，上面搭再多报表大屏都容易变成“手工改数工程”。</div></template>
+  <template id="m-p3"><div class="mt">痛点 03 · 落地难穿透：一线与运管最痛</div><ul class="b"><li><b>一线负担重：</b>员工多端切换、重复打卡，大量报修与派单仍在微信群流转，难以留痕。</li><li><b>管理难穿透：</b>项目主管月底花大量时间翻群抄 Excel、补做台账；管理层看汇总报表很难一键追溯到真实工单。</li></ul><div class="cons">后果：无法有效支撑公司“进中做强”（直管工单化、保绿 OBC）及合规留痕要求。</div></template>
+  <template id="m-p4"><div class="mt">痛点 04 · 纯成本中心：财务与政策缺失</div><ul class="b"><li><b>全额沉没：</b>信息化支出全部落在传统物业主体中，完全是成本项，投入产出难以清晰衡量。</li><li><b>错失红利：</b>既沉淀不下自主核心软件知识产权，也无法合规享受研发加计扣除、高新 15% 税率及上海市扶持资金。</li></ul><div class="cons">后果：只换科技公司牌子不建核心能力，依然摆脱不了“纯花钱部门”困局。</div></template>
+</section>
+
+<!-- ===== 5 盖房子 ===== -->
+<section class="slide" data-title="整体规划：“盖房子” —— 核心薄自研 + 外围借鸡生蛋" data-ch="3">
+  <div class="hd"><span class="tag">第三章 · 整体规划</span>
+    <div class="title">整体规划：“盖房子” —— 核心“薄”自研 + 外围借鸡生蛋</div>
+    <div class="sub">用最小精锐编制攥住最核心的 <b class="hl">20%</b> 自主权，其余 <b style="color:var(--blue)">80%</b> 成熟能力全部借力外部生态</div></div>
+  <div class="bd"><div class="row f1">
+    <div class="col fxg" style="flex:1.75;gap:12px">
+      <div class="roof anim">古北物业“3+1”数字化运行体系（覆盖自身核心业务）</div>
+      <div class="layer l-top click fx anim d1">
+        <div class="lt" style="color:#b85300">🛋️ 上层 · 屋里的家具家电 = 外围【借鸡生蛋】<span style="font-weight:600;font-size:22px">（80% 通用能力：复用/外采，随时可换）</span></div>
+        <div class="furn">
+          <div class="fu"><div class="a">办公审批与财务</div><div class="b2">OA · 财务记账</div><div class="c">✓ 成熟稳定 · 近期不重建</div></div>
+          <div class="fu"><div class="a">对客服务平台</div><div class="b2">新“古北生活”、客户通不做重电商，外采成熟 ToC 套件</div><div class="c">✓ 轻资产接入 · 控成本</div></div>
+          <div class="fu"><div class="a">AI 能力</div><div class="b2">语义分析模型知识库 · 图像分析识别模型</div><div class="c">✓ 弹性租赁、不绑死</div></div>
+          <div class="fu"><div class="a">扩展能力插件</div><div class="b2">机器人管理平台 · 数据可视化展示</div><div class="c">✓ 低成本借力 · 合作</div></div>
+        </div>
+      </div>
+      <div class="layer l-mid click fx anim d2">🔌 中层 · 水电总管与插口标准 = 统一接口与安全门禁<br><span style="font-weight:600;font-size:22.5px;color:var(--gray)">外围软件按古北标准接入，数据主权不外流</span></div>
+      <div class="layer l-bot click fx anim d3">
+        <div class="lt">🧱 底层 · 地基与承重墙 = 核心必须【薄自研】<span style="font-weight:600;font-size:22px;color:#ffd08a">（20% 关键骨架，100% 攥在古北自己手里）</span></div>
+        <div class="row" style="gap:16px">
+          <div class="pillar f1"><div class="a">一横：全公司唯一一本明白账</div><div class="b2">★ 数据归集主权绝不押在任何外包厂商手里</div></div>
+          <div class="pillar f1"><div class="a">一纵：一线干活调度核心平台</div><div class="b2">最大程度灵活响应“进中做强”（支撑直管/OBC改革）<br>★ 替换小谷，彻底摆脱二开受限</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="col f1" style="gap:16px">
+      <div class="hint">点击问题展开 / 收起</div>
+      <div class="card acc click open anim d2"><div class="q">❓ 为什么不能“全买现成的”？</div><div class="a"><b>行业参考：</b>新视窗起家的标杆客户绿城，只留其做收费内核，把“一横”主数据抽回自己平台掌控。</div></div>
+      <div class="card acc click anim d3"><div class="q">❓ 为什么不能“全部自己写”？</div><div class="a">OA、财务记账、成熟收费、社区小程序市场早已有好用的“家具家电”，全部从零造既烧钱又拖工期，团队会背上沉重包袱，更有研发实施风险。</div></div>
+      <div class="card acc click anim d4" style="border-left-color:var(--orange)"><div class="q">⭐ 为什么“薄自研”现在最合适？</div><div class="a"><b>“薄”——</b>只攥 20% 关键骨架（一横底账 + 一纵调度），用最小精锐编制守住数据主权与改革响应速度；80% 通用能力借力成熟生态，随时可换、不背包袱。</div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== 6 角色 ===== -->
+<section class="slide" data-title="核心薄自研做什么？四类角色怎么用？" data-ch="3">
+  <div class="hd"><span class="tag">第三章 · 整体规划</span>
+    <div class="title">核心“薄”自研做什么？四类角色怎么用？</div>
+    <div class="sub">“一横 + 一纵”价值：帮一线和运管减负，让管理层看清真数据 <span class="hint">点击角色聚焦</span></div></div>
+  <div class="bd">
+    <div class="row f1 fxg">
+      <div class="card role click fx anim d1"><div class="em">👷</div><div class="who">角色 1 · 一线员工</div><div class="k">少填表、去双打卡</div>
+        <ul class="b"><li>钉钉单点考勤，告别多头打卡</li><li>说话 / 拍照 <b class="hl">10 秒</b>报事，自动拆解报单信息</li><li>延续顺手习惯，不增加操作负担</li></ul></div>
+      <div class="card role click fx anim d2" style="border-top-color:var(--green)"><div class="em">🧑‍💼</div><div class="who">角色 2 · 项目经理 / 主管</div><div class="k">免翻群、省心管现场</div>
+        <ul class="b"><li>告别月底翻微信群手工抄 Excel</li><li>外包到岗与履约留痕自动锁单，结算有凭有据</li><li>业委会合规周 / 月报<b class="hl">一键直出</b></li></ul></div>
+      <div class="card role click fx anim d3" style="border-top-color:var(--orange)"><div class="em">🏢</div><div class="who">角色 3 · 运管中心与事业部</div><div class="k">抓品质、撑改革落地</div>
+        <ul class="b"><li>同一底座融合支撑项目不同运营制度调整</li><li>实时掌握超时、返工与品质整改闭环</li><li>规则按业态 / 项目灵活配置，不必一刀切</li></ul></div>
+      <div class="card role click fx anim d4" style="border-top-color:var(--navy)"><div class="em">📈</div><div class="who">角色 4 · 集团管理层</div><div class="k">看真数、一穿到底</div>
+        <ul class="b"><li>数据看板按真实工单分步点亮</li><li>点任意汇总数字<b class="hl">一键穿透</b>到原始工单</li><li>预算、派单与现场执行偏差一目了然</li></ul></div>
+    </div>
+    <div class="row anim d5" style="align-items:center;gap:14px;font-size:26px;font-weight:800;color:var(--navy);justify-content:center">
+      <span class="pill p-blu" style="font-size:25px">一线减负</span>➜<span class="pill p-grn" style="font-size:25px">现场留痕</span>➜<span class="pill p-org" style="font-size:25px">运管闭环</span>➜<span class="pill" style="font-size:25px;background:var(--navy);color:#fff">管理层看到真数据</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7 加减法 ===== -->
+<section class="slide" data-title="2027 核心任务：一边做加法，一边做减法" data-ch="4">
+  <div class="hd"><span class="tag">第四章 · 2027 实施计划</span>
+    <div class="title">2027 核心任务实施计划：一边做加法，一边做减法</div></div>
+  <div class="bd"><div class="row f1 fxg">
+    <div class="card col f1 click fx anim d1" style="border-top:12px solid var(--green)">
+      <div class="pm-h"><div class="pm-s" style="background:var(--green)">+</div><div><div class="h3">做加法：聚焦自身核心跑通</div><div class="txt muted">主战场：建“一纵”接替小谷 + 建“一横”梳理底账</div></div></div>
+      <div class="mi"><span class="badge" style="background:var(--green)">1</span><div><div class="t">建“一纵”经营管理平台</div><div class="d">报修工单 · 实名考勤 · 排班 —— 6 月底全量接棒小谷</div></div></div>
+      <div class="mi"><span class="badge" style="background:var(--green)">2</span><div><div class="t">跑通居住项目 &amp; 支撑“进中做强”</div><div class="d">经营管理系统核心功能，预留其他模式扩展（直管 / OBC）</div></div></div>
+      <div class="mi"><span class="badge" style="background:var(--green)">3</span><div><div class="t">建成一横数据底座</div><div class="d">L1 核心底表与权限骨架，统一唯一指标口径</div></div></div>
+      <div class="outcome p-grn">🎯 预期成果：<b>6 月接棒小谷</b>，一线报修 / 考勤 / 排班 / 看板正式跑通</div>
+    </div>
+    <div class="card col f1 click fx anim d2" style="border-top:12px solid var(--red)">
+      <div class="pm-h"><div class="pm-s" style="background:var(--red)">−</div><div><div class="h3">做减法：存量系统立刻止损堵漏</div><div class="txt muted">先堵住低效支出，把每一分运维费花在刀刃上</div></div></div>
+      <div class="mi"><span class="badge" style="background:var(--red)">①</span><div><div class="t">收回南洋万邦源码，叫停 27 年中台建设外包</div><div class="d">收回已结清财务主题库全套源码，后续外包主题库全面叫停、收归自研一横</div></div></div>
+      <div class="mi"><span class="badge" style="background:var(--red)">②</span><div><div class="t">停用旧“古北生活”</div><div class="d">后续按“数据底座 + 外采成熟物业 ToC 套件”轻资产推进</div></div></div>
+      <div class="mi"><span class="badge" style="background:var(--red)">③</span><div><div class="t">核减新视窗 2027 运维费</div><div class="d">逐条梳理历年二开与运维合同，剔除跨年重复计费，建立刚性考核约束</div></div></div>
+      <div class="mi"><span class="badge" style="background:var(--red)">④</span><div><div class="t">清洗对客底数、理顺存量运维接口</div><div class="d">完成历史客户、房屋底数治理，理清现行系统数据接口</div></div></div>
+      <div class="outcome p-red">🩹 预期成果：立刻堵住无效运维出血口，为薄自研腾出资金与精力</div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ===== 8 路线图 ===== -->
+<section class="slide" data-title="实施路线图：2027 分季度里程碑" data-ch="4">
+  <div class="hd"><span class="tag">第四章 · 2027 实施计划</span>
+    <div class="title">实施路线图：2027 分季度硬里程碑倒排</div>
+    <div class="sub">点击左侧主线可单独高亮 · 红线为 6 月底接棒小谷节点</div></div>
+  <div class="bd">
+    <div class="gantt anim d1" id="gantt">
+      <div class="gh" style="text-align:left;padding-left:18px">核心工作主线</div>
+      <div class="gh">2026.12 – 2027 Q1<small>筹备止损</small></div>
+      <div class="gh">2027 Q2<small>6 月接棒硬仗</small></div>
+      <div class="gh">2027 Q3<small>扩面与科小入库</small></div>
+      <div class="gh">2027 Q4<small>验效与冲高新</small></div>
+      <div class="gl" data-r="1">① 团队招聘与试点定标</div>
+      <div class="gtrack" data-r="1"><div class="ms"><span>6月底 接棒小谷</span></div>
+        <div class="bar" style="left:.5%;width:23.5%;background:var(--blue)">薄研发 3 人入职 · 锁定试点</div>
+        <div class="bar" style="left:25.5%;width:15%;background:#6b93ff">骨干协同练兵</div></div>
+      <div class="gl" data-r="2">② 一纵运营管理核心</div>
+      <div class="gtrack" data-r="2"><div class="ms"></div>
+        <div class="bar" style="left:2%;width:47%;background:var(--green)">报修工单 + 实名考勤开发与切换（6 月底全量接棒）</div>
+        <div class="bar" style="left:50.5%;width:49%;background:#3dbb7a">巡检标杆→全盘推广 · 直管/OBC 固化 · M09 真数点亮</div></div>
+      <div class="gl" data-r="3">③ 一横数据底座</div>
+      <div class="gtrack" data-r="3"><div class="ms"></div>
+        <div class="bar" style="left:.5%;width:48.5%;background:var(--navy)">L1 核心底表与权限骨架 · 停旧 / 收源码 / 谈核减</div>
+        <div class="bar" style="left:50.5%;width:33%;background:#3a5f9e">OA/财务接口 · 对客套件轻接入 · 唯一口径</div></div>
+      <div class="gl" data-r="4">④ 财务基线与高新准备</div>
+      <div class="gtrack" data-r="4"><div class="ms"></div>
+        <div class="bar" style="left:.5%;width:23.5%;background:var(--orange)">拉清 2026 基线 · 建研发辅助账</div>
+        <div class="bar" style="left:50.5%;width:23.5%;background:#ff9a3d">科小入库 · 首批软著</div>
+        <div class="bar" style="left:75.5%;width:24%;background:#c45a00">年度复盘 · 2028 高新预审</div></div>
+      <div class="gl" data-r="5">⑤ 房管家独立板块</div>
+      <div class="gtrack" data-r="5"><div class="ms"></div>
+        <div class="bar" style="left:.5%;width:16%;background:#8a5cd6">交割完成 · 2月到位</div>
+        <div class="bar" style="left:17.5%;width:82%;background:#a27ee6">独立团队平稳交付 —— 现阶段目标：基本实现自负盈亏</div></div>
+    </div>
+    <div style="font-size:27px;font-weight:900;color:var(--navy)" class="anim d3">📅 三年稳健演进 <span class="hint" style="font-weight:400">点击年份</span></div>
+    <div class="row f1 fxg yrs">
+      <div class="card yr click on anim d3"><div class="y"><span>2027</span> 年｜自身核心跑通 + 科小入库</div><div class="d">6 月替换小谷、一横骨架落地、存量止损核减、研发建账与首批软著沉淀。</div></div>
+      <div class="card yr click anim d4"><div class="y"><span>2028</span> 年｜全业态扩面 + 冲刺高新</div><div class="d">住宅全面覆盖、适配非住宅业态、深化 OA/财务协同，争取 2 年内达高新企业认定。</div></div>
+      <div class="card yr click anim d5"><div class="y"><span>2029</span> 年｜内部成熟 + 专精特新</div><div class="d">集团内部常态化成熟运行、效益可量化核验，沉淀可复制标准、冲刺市级专精特新。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9 组织 ===== -->
+<section class="slide" data-title="组织架构与人才计划" data-ch="4">
+  <div class="hd"><span class="tag">第四章 · 2027 实施计划</span>
+    <div class="title">组织架构与人才计划：扁平化专业分组，核心“薄”研发尽快组建</div></div>
+  <div class="bd" style="align-items:center">
+    <div class="node anim" style="background:var(--navy);border-color:var(--navy);width:560px"><div class="n1" style="color:#fff;font-size:36px">古北智服科技</div><div class="n2" style="color:#cfe0ff">一期合计 17 人 = 数字化主线 11 + 房管家 6</div></div>
+    <div class="vline" style="height:26px"></div>
+    <div style="align-self:flex-start;margin-left:651px;width:908px;height:4px;background:#9fb4d8"></div>
+    <div class="row" style="width:100%;gap:40px;flex:1">
+      <div class="col" style="flex:3;align-items:center;gap:0">
+        <div class="vline" style="height:24px"></div>
+        <div class="node anim d1" style="border-color:var(--blue);width:100%;background:var(--blue2)"><div class="n1">💻 古北物业数字化主线（一期 11 人）</div>
+          <div class="n2">原 8 人转型 ＋ 核心薄研发新招 3 人</div>
+          <div class="people"><span class="pp o">👤</span><span class="pp o">👤</span><span class="pp o">👤</span><span class="pp o">👤</span><span class="pp o">👤</span><span class="pp o">👤</span><span class="pp o">👤</span><span class="pp o">👤</span><span class="pp n">⭐</span><span class="pp n">⭐</span><span class="pp n">⭐</span></div></div>
+        <div class="vline" style="height:22px"></div>
+        <div class="row fxg" style="width:100%;gap:20px;flex:1">
+          <div class="node f1 click fx anim d2"><div class="n1">① 产品与数据治理组</div><div class="n2">产品 / 数据 / PM 骨干</div><div class="n2" style="margin-top:14px">一横底账口径与业务规则梳理</div></div>
+          <div class="node f1 click fx anim d3" style="border-color:var(--orange);background:#fffaf4"><div class="n1">② 核心研发与架构组 <span class="hl">★</span></div><div class="n2"><b class="hl" style="font-size:26px">一期 3 人</b><br>1 名技术架构师 + 2 名开发</div><div class="n2" style="margin-top:10px">• 后续视业务推进再按需补位</div></div>
+          <div class="node f1 click fx anim d4"><div class="n1">③ 系统运维与网安保障组</div><div class="n2">收口整合原碎片化运维</div><div class="n2" style="margin-top:14px">储备现场实施能力</div></div>
+        </div>
+      </div>
+      <div class="col" style="flex:1;align-items:center;gap:0">
+        <div class="vline" style="height:24px"></div>
+        <div class="node anim d3" style="border-color:#8a5cd6;background:#f4effd;width:100%;flex:1;display:flex;flex-direction:column;justify-content:center"><div class="n1">🏠 房管家政务板块</div><div class="n2" style="font-size:28px;font-weight:800;color:#6a3fc0;margin-top:10px">独立 6 人</div>
+          <div class="people"><span class="pp h">👤</span><span class="pp h">👤</span><span class="pp h">👤</span><span class="pp h">👤</span><span class="pp h">👤</span><span class="pp h">👤</span></div>
+          <div class="n2" style="margin-top:18px">定位：平稳交付 · 基本自负盈亏<br>独立核算，不占用核心自研资源</div></div>
+      </div>
+    </div>
+    <div class="row anim d5" style="gap:26px;font-size:22px;color:var(--gray)"><span><span class="pp o" style="display:inline-flex;width:30px;height:30px">👤</span> 原团队转型</span><span><span class="pp n" style="display:inline-flex;width:30px;height:30px">⭐</span> 核心薄研发新招</span><span><span class="pp h" style="display:inline-flex;width:30px;height:30px">👤</span> 房管家独立团队</span></div>
+  </div>
+</section>
+
+<!-- ===== 10 预算 ===== -->
+<section class="slide" data-title="2027 年经营预算：权责划清、收支盈余" data-ch="5">
+  <div class="hd" style="padding-bottom:10px"><span class="tag">第五章 · 经营预算</span>
+    <div class="title">2027 年经营预算：权责划清、智服收支盈余，同口径投入与 2026 基本持平</div></div>
+  <div class="bd" style="gap:14px;padding-top:6px">
+    <div class="row">
+      <div class="card kpi anim d1" style="border-top-color:#8a98b2"><div class="l">2026 基线（沿老路外采）</div><div class="v"><span data-count="492.8">0</span><small>万</small></div><div class="s">老路 27 年需 <b>676.3 万</b>，纯沉没支出</div></div>
+      <div class="card kpi anim d2"><div class="l">2027 全口径总支出</div><div class="v"><span data-count="1100.6">0</span><small>万</small></div><div class="s">其中数字化 731.6 万（权责拆分）</div></div>
+      <div class="card kpi anim d3" style="border-top-color:var(--orange)"><div class="l">古北智服总支出（独立核算）</div><div class="v"><span data-count="816.0">0</span><small>万</small></div><div class="s">人力 353.5 + 专项 93.5 + 房管家 369.0</div></div>
+      <div class="card kpi anim d4" style="border-top-color:var(--green)"><div class="l">古北智服总收入</div><div class="v" style="color:var(--green)"><span data-count="850.0">0</span><small>万</small></div><div class="s">区补贴 450 + 房管家 400 ｜ <b style="color:var(--green)">净盈余 +34.0 万</b></div></div>
+    </div>
+    <div class="tabs anim d4" data-tabs="bud"><button class="on" data-t="0">① 权责划清：收支账目总览</button><button data-t="1">② 投入产出对比：改 vs 不改</button></div>
+    <div class="tpane on" data-pane="bud">
+      <div class="row f1" style="width:100%">
+        <div style="flex:1.6">
+          <table class="bt" id="btable">
+            <tr><th>承担主体与板块（万元）</th><th>2026 基线</th><th>2027 支出</th><th>2027 收入</th></tr>
+            <tr class="r" data-i="0"><td>古北物业 · 业务部门</td><td>50.6</td><td>26.9</td><td>—</td></tr>
+            <tr class="r" data-i="1"><td>古北物业 · 管理部门</td><td>237.8</td><td>257.7</td><td>—</td></tr>
+            <tr class="r sub" data-i="2"><td>古北物业承担小计（不在智服）</td><td>288.4</td><td>284.6</td><td>—</td></tr>
+            <tr class="r" data-i="3"><td>古北智服 · 数字化主线</td><td>204.4</td><td>447.0</td><td>450.0</td></tr>
+            <tr class="r" data-i="4"><td>古北智服 · 房管家独立板块</td><td>0.0</td><td>369.0</td><td>400.0</td></tr>
+            <tr class="r sub sel" data-i="5"><td>古北智服科技合计（独立主体）</td><td>204.4</td><td>816.0</td><td>850.0</td></tr>
+            <tr class="r tot" data-i="6"><td>集团全口径合并总计</td><td>492.8</td><td>1,100.6</td><td>850.0</td></tr>
+          </table>
+          <div class="hint" style="margin-top:8px">点击表格行，右侧查看费用构成与归属逻辑</div>
+        </div>
+        <div class="card detail f1" id="bdetail"></div>
+      </div>
+    </div>
+    <div class="tpane" data-pane="bud">
+      <div class="row f1" style="width:100%;align-items:stretch">
+        <div class="card cmp" style="border-top:12px solid var(--red)">
+          <div class="h" style="color:var(--red)">✕ 若不改革：沿用 2026 外采老路</div>
+          <div class="big p-red">同目标估算约 676.3 万<br><span style="font-size:21px;font-weight:600">2026 基线 492.8 + 小谷 95.5 + 中台 38 + 人机 50</span></div>
+          <ul class="b"><li><b>投入账：</b>全部为纯沉没支出，无政策补贴、无外部收入对冲</li><li><b>能力账：</b>核心系统继续外包二开，运维费逐年滚雪球</li><li><b>资产账：</b>无自有团队、无自主知识产权，错失高新税惠</li></ul>
+        </div>
+        <div class="barsv card" style="padding:16px 10px">
+          <div style="text-align:center;font-size:24px;font-weight:900;color:var(--navy)">同口径投入持平 · 成果质变</div>
+          <div class="vb" id="vbars">
+            <div class="vbi"><div class="vv">676.3</div><div class="bb" data-h="676.3" style="background:#e07a7a"></div></div>
+            <div class="vbi"><div class="vv">731.6</div><div class="bb" data-h="731.6" style="background:var(--blue)"></div></div>
+            <div class="vbi"><div class="vv" style="color:var(--green)">250.6</div><div class="bb" data-h="250.6" style="background:var(--green)"></div></div>
+          </div>
+          <div class="vbl"><div>老路<br>外采</div><div>改革后<br>数字化</div><div>扣补贴<br>净投入</div></div>
+        </div>
+        <div class="card cmp" style="border-top:12px solid var(--green)">
+          <div class="h" style="color:var(--green)">✓ 改革后（2027）：投入差不多，沉淀团队 + 资产 + 资质</div>
+          <div class="big p-grn">数字化全口径 731.6 万 ｜ 智服盈余 +34 万</div>
+          <ul class="b"><li><b>投入账：</b>智服收 850 支 816，合并净投入仅 <b class="hl">250.6 万</b></li><li><b>能力账：</b>自有“薄自研”团队，一横一纵自主可控、快速响应改革</li><li><b>资产账：</b>沉淀核心代码与首批软著，储备科小 / 高新资质</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 11 科技企业培育 ===== -->
+<section class="slide" data-title="科技型企业培育：把薄自研转化为高新税惠与政策红利" data-ch="5">
+  <div class="hd"><span class="tag">第五章 · 经营预算</span>
+    <div class="title">科技型企业培育：把“薄自研”转化为高新税惠与政策红利</div>
+    <div class="sub">对标国家高新认定硬门槛，和财务管理中心商议<b class="hl">提前一年建账</b>布局</div></div>
+  <div class="bd">
+    <div class="row" style="gap:30px">
+      <div class="f1">
+        <div style="font-size:24px;font-weight:800;color:var(--gray);margin-bottom:10px">图6：“三步梯度培育”路径</div>
+        <div class="stairs fxg">
+          <div class="st fx anim d1" style="height:52%;background:linear-gradient(160deg,#4f86ff,var(--blue))"><div class="s1">第一步 · 2027 年（打基础 + 入库）</div><div class="s2">科技型中小企业<br>评价入库</div></div>
+          <div class="st fx anim d2" style="height:76%;background:linear-gradient(160deg,#ff9a3d,var(--orange))"><div class="s1">第二步 · 争取 2 年内 ★ 核心冲刺</div><div class="s2">达到【高新技术企业】认定要求</div></div>
+          <div class="st fx anim d3" style="height:100%;background:linear-gradient(160deg,#1b4a94,var(--navy))"><div class="s1">第三步 · 2029 年及以后（做强做专）</div><div class="s2">冲刺上海市<br>“专精特新”企业</div></div>
+        </div>
+      </div>
+      <div class="card col anim d2" style="width:470px;gap:16px;justify-content:center">
+        <div class="h4">🎯 高新认定三道硬门槛</div>
+        <div class="gauge"><svg width="96" height="96" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#eef2f8" stroke-width="4"/><circle class="ring" cx="18" cy="18" r="15.9" fill="none" stroke="var(--orange)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" data-p="60" transform="rotate(-90 18 18)"/><text x="18" y="21" text-anchor="middle" font-size="9" font-weight="900" fill="#0b2a5b">60%</text></svg><div class="gl2">高新收入占比 ≥ 60%<small>技术开发 / 服务合同合规签署</small></div></div>
+        <div class="gauge"><svg width="96" height="96" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#eef2f8" stroke-width="4"/><circle class="ring" cx="18" cy="18" r="15.9" fill="none" stroke="var(--blue)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" data-p="10" transform="rotate(-90 18 18)"/><text x="18" y="21" text-anchor="middle" font-size="9" font-weight="900" fill="#0b2a5b">10%</text></svg><div class="gl2">科技人员占比 ≥ 10%<small>学历与工时记录规范</small></div></div>
+        <div class="gauge"><svg width="96" height="96" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#eef2f8" stroke-width="4"/><circle class="ring" cx="18" cy="18" r="15.9" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" data-p="5" transform="rotate(-90 18 18)"/><text x="18" y="21" text-anchor="middle" font-size="9" font-weight="900" fill="#0b2a5b">5%</text></svg><div class="gl2">研发费用占比 ≥ 5%<small>研发项目独立辅助账</small></div></div>
+      </div>
+    </div>
+    <div style="font-size:27px;font-weight:900;color:var(--navy)" class="anim d3">🧰 提前准备 · 四个方面基础工作</div>
+    <div class="four fxg f1">
+      <div class="card fw click fx anim d3"><div class="t">① 账：研发费用归集（≥5%）</div><div class="d">2027-01-01 起联合财务建立研发项目独立辅助账，合规归集自研人力、研发设备、云资源与 AI 工具，用足加计扣除。</div></div>
+      <div class="card fw click fx anim d4" style="border-top-color:var(--orange)"><div class="t">② 产：自主知识产权</div><div class="d">随一横底座、一纵核心工单等薄自研落地，按节点申请软件著作权与发明专利，确保核心业务与知识产权真实挂钩。</div></div>
+      <div class="card fw click fx anim d4" style="border-top-color:var(--green)"><div class="t">③ 人：科技人员台账（≥10%）</div><div class="d">核清历史非研发人员迁出进度，规范薄研发与技术骨干学历及工时记录，确保科技人员占比稳超 10% 红线。</div></div>
+      <div class="card fw click fx anim d5" style="border-top-color:var(--navy)"><div class="t">④ 税：高新收入占比（≥60%）</div><div class="d">核实并控制老物业非科技收入分母；古北物业与智服签署合规技术开发 / 服务合同，确保科技收入稳定 ≥60%。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 12 决策 ===== -->
+<section class="slide" data-title="需领导支持的 3 项核心事项" data-ch="6">
+  <div class="hd"><span class="tag">第六章 · 决策与支持</span>
+    <div class="title">需领导支持的 3 项核心事项</div>
+    <div class="sub">会上逐项确认 <span class="hint">点击卡片可标记“已确认”</span></div></div>
+  <div class="bd">
+    <div class="row f1">
+      <div class="card ask click anim d1" style="border-top-color:var(--red)"><span class="ok">✓ 已确认</span>
+        <div class="no" style="color:var(--red)">事项 01 · 人（紧迫）</div><div class="node2 pill p-red" style="align-self:flex-start">⏰ 即刻启动 / 力争 1 月到岗</div>
+        <div class="t">支持核心薄研发一期 3 人尽快招聘入职</div>
+        <div class="d">支持自研核心部分，尽快启动 <b class="hl">1 名技术架构师 + 2 名开发人员</b> 招聘流程。</div>
+        <div class="co">一期核心薄研发 · 带动原 8 人骨干共同升级</div></div>
+      <div class="card ask click anim d2"><span class="ok">✓ 已确认</span>
+        <div class="no">事项 02 · 试点共建</div><div class="node2 pill p-blu" style="align-self:flex-start">📅 2027 年 1 月上旬</div>
+        <div class="t">“薄自研 + 借鸡生蛋”，锁定首批试点</div>
+        <div class="d">确认核心底座与工单薄自研、外围成熟外采路线；请居住事业部共同明确首批试点项目与业务接口人，在设计阶段同步推进规则确认、底数核对与制度衔接。</div>
+        <div class="co">协同：运营管理中心 / 居住事业部 / 古北智服团队</div></div>
+      <div class="card ask click anim d3" style="border-top-color:var(--orange)"><span class="ok">✓ 已确认</span>
+        <div class="no" style="color:var(--orange)">事项 03 · 高新技术企业申请</div><div class="node2 pill p-org" style="align-self:flex-start">📅 12 月底 – 2027 年 1 月</div>
+        <div class="t">确认高新技术企业申请路线</div>
+        <div class="d">请财务管理中心建立 2026 与 2027 研发费用独立辅助账，推进科小入库、市创新资金及高新前置准备。</div>
+        <div class="co">协同：财务管理中心 / 古北智服团队</div></div>
+    </div>
+    <div class="thanks anim d4">汇报完毕，敬请各位领导批评指正！</div>
+  </div>
+</section>
+
+<!-- nav -->
+<div id="prog"></div>
+<div id="nav">
+  <div class="brand">古北智服科技 ｜ 2027 工作规划与预算</div>
+  <div id="chapters"></div>
+  <button class="nbtn w" id="btnOv" title="目录总览 (O)">☰ 目录</button>
+  <button class="nbtn" id="btnPrev" title="上一页 (←)">‹</button>
+  <div id="pg">1 / 12</div>
+  <button class="nbtn" id="btnNext" title="下一页 (→)">›</button>
+  <button class="nbtn w" id="btnFs" title="全屏 (F)">⛶ 全屏</button>
+</div>
+<div id="modal"><div id="modalBox"><button class="close">×</button><div id="modalBody"></div></div></div>
+<div id="overview"><div id="ovGrid"></div></div>
+
+</div></div>
+<script>
+(function(){
+const stage=document.getElementById('stage');
+const slides=[...document.querySelectorAll('.slide')];
+const N=slides.length;let cur=0;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')';}
+addEventListener('resize',fit);fit();
+
+/* chapters */
+const chNames=['封面','目标','摸清家底','整体规划','实施计划','经营预算','决策支持'];
+const chWrap=document.getElementById('chapters');
+chNames.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>go(slides.findIndex(s=>+s.dataset.ch===i));chWrap.appendChild(b);});
+
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));
+  slides[cur].classList.remove('active');cur=i;
+  const s=slides[cur];s.classList.add('active');
+  document.getElementById('pg').textContent=(cur+1)+' / '+N;
+  document.getElementById('prog').style.width=((cur+1)/N*100)+'%';
+  [...chWrap.children].forEach((b,k)=>b.classList.toggle('on',k===+s.dataset.ch));
+  history.replaceState(null,'','#'+(cur+1));
+  onEnter(s);
+}
+function onEnter(s){
+  s.querySelectorAll('[data-count]').forEach(el=>{
+    const t=parseFloat(el.dataset.count),t0=performance.now(),D=1100;
+    (function step(now){const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);
+      el.textContent=(t*e).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+      if(p<1)requestAnimationFrame(step);})(t0);
+  });
+  s.querySelectorAll('.ring').forEach(r=>{r.style.transition='none';r.setAttribute('stroke-dasharray','0 100');
+    setTimeout(()=>{r.style.transition='stroke-dasharray 1.2s ease';r.setAttribute('stroke-dasharray',r.dataset.p+' 100');},250);});
+  drawBars(s);
+}
+function drawBars(s){
+  s.querySelectorAll('.tpane.on .bb').forEach(b=>{b.style.height='0';setTimeout(()=>{b.style.height=(parseFloat(b.dataset.h)/731.6*86)+'%';},120);});
+}
+
+/* nav buttons & keys */
+document.getElementById('btnPrev').onclick=()=>go(cur-1);
+document.getElementById('btnNext').onclick=()=>go(cur+1);
+const fs=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen();};
+document.getElementById('btnFs').onclick=fs;
+const modal=document.getElementById('modal'),ov=document.getElementById('overview');
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){modal.classList.remove('show');ov.classList.remove('show');return;}
+  if(modal.classList.contains('show'))return;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();ov.classList.remove('show');go(cur+1);}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1);}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);
+  else if(e.key==='f'||e.key==='F')fs();
+  else if(e.key==='o'||e.key==='O'||e.key==='g'||e.key==='G')toggleOv();
+});
+let tx=null;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));tx=null;});
+
+/* overview */
+const ovGrid=document.getElementById('ovGrid');
+slides.forEach((s,i)=>{const d=document.createElement('div');d.className='ov';d.innerHTML='<div class="n">'+String(i+1).padStart(2,'0')+' · '+chNames[+s.dataset.ch]+'</div><div class="t">'+s.dataset.title+'</div>';d.onclick=()=>{ov.classList.remove('show');go(i);};ovGrid.appendChild(d);});
+function toggleOv(){ov.classList.toggle('show');[...ovGrid.children].forEach((d,i)=>d.classList.toggle('cur',i===cur));}
+document.getElementById('btnOv').onclick=toggleOv;
+ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('show');});
+
+/* jump links */
+document.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>go(+el.dataset.go-1));
+
+/* modal */
+document.querySelectorAll('[data-modal]').forEach(el=>el.addEventListener('click',()=>{
+  document.getElementById('modalBody').innerHTML=document.getElementById(el.dataset.modal).innerHTML;modal.classList.add('show');}));
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.classList.contains('close'))modal.classList.remove('show');});
+
+/* focus groups */
+document.querySelectorAll('.fxg').forEach(g=>{
+  g.querySelectorAll(':scope .fx').forEach(fx=>fx.addEventListener('click',()=>{
+    if(fx.closest('.fxg')!==g)return;
+    const on=fx.classList.contains('on');
+    g.querySelectorAll('.fx').forEach(x=>{if(x.closest('.fxg')===g)x.classList.remove('on')});
+    if(!on)fx.classList.add('on');g.classList.toggle('has-on',!on);
+  }));
+});
+/* years: single selection without dim */
+document.querySelectorAll('.yrs .yr').forEach(y=>y.addEventListener('click',()=>{
+  const g=y.parentElement;g.querySelectorAll('.yr').forEach(x=>x.classList.remove('on'));y.classList.add('on');g.classList.remove('has-on');
+  g.querySelectorAll('.fx').forEach(x=>x.classList.remove('on'));
+}));
+document.querySelectorAll('.yrs .yr').forEach(y=>y.classList.remove('fx'));
+
+/* accordions */
+document.querySelectorAll('.acc').forEach(a=>a.addEventListener('click',()=>a.classList.toggle('open')));
+
+/* gantt rows */
+const gantt=document.getElementById('gantt');
+gantt.querySelectorAll('.gl').forEach(l=>l.addEventListener('click',()=>{
+  const r=l.dataset.r,on=l.classList.contains('on');
+  gantt.querySelectorAll('[data-r]').forEach(x=>x.classList.remove('on'));
+  if(on){gantt.classList.remove('grow-dim');return;}
+  gantt.querySelectorAll('[data-r="'+r+'"]').forEach(x=>x.classList.add('on'));gantt.classList.add('grow-dim');
+}));
+
+/* tabs */
+document.querySelectorAll('[data-tabs]').forEach(t=>{
+  const panes=[...document.querySelectorAll('[data-pane="'+t.dataset.tabs+'"]')];
+  t.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    t.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    panes.forEach((p,i)=>p.classList.toggle('on',i===+b.dataset.t));drawBars(t.closest('.slide'));
+  });
+});
+
+/* budget detail */
+const BD=[
+ ['古北物业 · 业务部门','50.6','26.9','—','客户通 SaaS（18.8 万）+ 物联平台尾款（5.4 万）与拟关停运维（2.7 万）。<br>2026 基线含原小谷外采 31.8 万，<b>27 年转自研停续</b>。'],
+ ['古北物业 · 管理部门','237.8','257.7','—','新视窗二开及运维（130 万）<br>+ 阿里云及 VPN（76 万）<br>+ 财务主题库（23.9 万）<br>+ 企微 / 钉钉 / 客情 / 机房（27.9 万）'],
+ ['古北物业承担小计（不在智服）','288.4','284.6','—','物业直列存量系统及基础云网，较 2026 同口径<b class="hl">反降 3.8 万</b>（停续小谷、压降阿里云 18.5 万与主题库 22.9 万）。'],
+ ['古北智服 · 数字化主线','204.4','447.0','450.0','<b>人力 353.5</b>（原 8 人 203.5 + 新招 150）<br><b>专项 93.5</b>（人机 50 / 造价 20 / 漏扫 12 / 电脑 7 / 知产 3 / 工具 1.5）<br>对应<b class="hl">区补贴 450 万</b>。'],
+ ['古北智服 · 房管家独立板块','0.0','369.0','400.0','独立 6 人（191 万）+ 项目分包（163 万）+ 阿里云及电脑（15 万）。<br>独立核算不混编，对应技术服务收入 400 万（<b style="color:var(--green)">盈余 +31 万</b>）。'],
+ ['古北智服科技合计（独立主体）','204.4','816.0','850.0','总收入 850.0 万 − 总支出 816.0 万 = <b style="color:var(--green)">净盈余 +34.0 万</b>。<br>首年即实现自身收支平衡，<b>不增加集团亏损负担</b>。'],
+ ['集团全口径合并总计','492.8','1,100.6','850.0','剥离房管家（369 万）后数字化投入 <b>731.6 万</b>，与老路（676.3 万）基本持平；<br>扣除收入补贴后<b class="hl">净投入仅 250.6 万</b>。']
+];
+const det=document.getElementById('bdetail');
+function showBD(i){const d=BD[i];det.innerHTML='<div class="dn">'+d[0]+'</div><div class="dv"><div><b>'+d[1]+'</b><span>2026 基线</span></div><div><b>'+d[2]+'</b><span>2027 支出</span></div><div><b style="color:var(--green)">'+d[3]+'</b><span>2027 收入</span></div></div><div class="dt">'+d[4]+'</div>';
+  document.querySelectorAll('#btable tr.r').forEach(r=>r.classList.toggle('sel',+r.dataset.i===i));}
+document.querySelectorAll('#btable tr.r').forEach(r=>r.onclick=()=>showBD(+r.dataset.i));showBD(5);
+
+/* asks */
+document.querySelectorAll('.ask').forEach(a=>a.addEventListener('click',()=>a.classList.toggle('done')));
+
+const h=parseInt(location.hash.slice(1));go(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
